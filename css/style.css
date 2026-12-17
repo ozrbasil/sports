@@ -65,8 +65,8 @@ main:has(> .hero){max-width:none;padding:0}
   .hv-college{left:0;width:100%;top:21.9%;font-size:clamp(11.5px,3.1vw,13px)}
   .hero .hv-title{left:11.1%;width:78%;top:calc(31cqh - 8.73cqw)}
   .hv-sub{left:0;width:100%;top:37.2%;font-size:clamp(20px,5.9vw,26px);line-height:1.05;white-space:normal}
-  .hv-desc{left:8%;width:84%;top:45.3%;font-size:12.8px;line-height:1.5;text-align:left;background:rgba(255,255,255,.9)!important;padding:10px 12px!important;border-radius:12px}
-  .hero .btn.hv-btn{left:12.8%;top:69.5%;width:54%;height:5.6%;min-height:44px;font-size:17px}
+  .hv-desc{display:none}
+  .hero .btn.hv-btn{left:12.8%;top:52.3%;width:54%;height:5.6%;min-height:44px;font-size:17px}
 }
 .meta{display:flex;gap:20px;justify-content:center;margin:18px 0;color:var(--ink);flex-wrap:wrap}
 .cta-m{display:none}
