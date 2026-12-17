@@ -1,13 +1,13 @@
 const CATS=["Alpha Zone","Core Zone","Prime Zone","General"],PTS=[5,3,1];
 const SEED={date:"2026-10-10T09:00",houses:[],comps:[],gallery:[]};
-const stEl=document.getElementById("st");let S0=null;try{S0=JSON.parse((stEl&&stEl.textContent)||"null")}catch(e){}const REMOTE=true;let S=Object.assign(JSON.parse(JSON.stringify(SEED)),S0||{});delete S.pass;S.houses=S.houses||[];S.comps=S.comps||[];S.gallery=S.gallery||[];S.parts=S.parts||[];S.gparts=S.gparts||[];S.tpl=S.tpl||1;S.tplOn=S.tplOn||[true,true,true];S.tplBg=S.tplBg||[null,null,null];const OLD={name:"EVENT EUPHORIA '26",hero:"Euphoria",tag:"7TH ANNUAL ARTS & CULTURAL FESTIVAL",desc:"Sirajul Irfan Da'wa Dars flagship cultural & academic competition. Celebrating talent, literary perfection, and academic excellence.",venue:"Sirajul Irfan Off Campus",footer:"©© 2026 Sirajul Irfan Da'wa Dars • Event Euphoria Festival Portal",posterNote:"Sirajul Irfan Da'wa Dars",logo:""};const DEF={name:"FINE ARTS 2026",hero:"FINE ARTS 2026",tag:"BLOSSOM ARTS & CULTURAL FESTIVAL",desc:"Celebrating talent, literary perfection, and academic excellence of blossom college",venue:"Blossom College",footer:"© Students Union 2026-27",posterNote:"@blossom Students union",logo:"",drive:"",slideOn:true,ov:0};S.set={...DEF,...(S.set||{})};Object.keys(OLD).forEach(k=>{if(S.set[k]===OLD[k])S.set[k]=DEF[k]});S.pts=S.pts||[5,3,1];
+const stEl=document.getElementById("st");let S0=null;try{S0=JSON.parse((stEl&&stEl.textContent)||"null")}catch(e){}const REMOTE=true;let S=Object.assign(JSON.parse(JSON.stringify(SEED)),S0||{});delete S.pass;S.houses=S.houses||[];S.comps=S.comps||[];S.gallery=S.gallery||[];S.parts=S.parts||[];S.gparts=S.gparts||[];S.tparts=S.tparts||[];S.tpl=S.tpl||1;S.tplOn=S.tplOn||[true,true,true];S.tplBg=S.tplBg||[null,null,null];const OLD={name:"EVENT EUPHORIA '26",hero:"Euphoria",tag:"7TH ANNUAL ARTS & CULTURAL FESTIVAL",desc:"Sirajul Irfan Da'wa Dars flagship cultural & academic competition. Celebrating talent, literary perfection, and academic excellence.",venue:"Sirajul Irfan Off Campus",footer:"©© 2026 Sirajul Irfan Da'wa Dars • Event Euphoria Festival Portal",posterNote:"Sirajul Irfan Da'wa Dars",logo:""};const DEF={name:"FINE ARTS 2026",hero:"FINE ARTS 2026",tag:"BLOSSOM ARTS & CULTURAL FESTIVAL",desc:"Celebrating talent, literary perfection, and academic excellence of blossom college",venue:"Blossom College",footer:"© Students Union 2026-27",posterNote:"@blossom Students union",logo:"",drive:"",slideOn:true,ov:0};S.set={...DEF,...(S.set||{})};Object.keys(OLD).forEach(k=>{if(S.set[k]===OLD[k])S.set[k]=DEF[k]});S.pts=S.pts||[5,3,1];
 
 let pt;
 let DIRTY=false,OWNER=true,LOADED=false,PD=[];const save=()=>{if(REMOTE){DIRTY=true;bar();return}try{localStorage.setItem("euph",JSON.stringify(S))}catch(e){alert("Storage full – remove some photos")}};
 
 const UP={};
 const AH=()=>{let p="";try{p=sessionStorage.getItem("apw")||""}catch(e){}return{"x-admin-password":p,"Content-Type":"application/json"}};
-function norm(){S.houses=S.houses||[];S.comps=S.comps||[];S.gallery=S.gallery||[];S.parts=S.parts||[];S.gparts=S.gparts||[];S.tpl=S.tpl||1;S.tplOn=S.tplOn||[true,true,true];S.tplBg=S.tplBg||[null,null,null];S.set={...DEF,...(S.set||{})};Object.keys(OLD).forEach(k=>{if(S.set[k]===OLD[k])S.set[k]=DEF[k]});S.pts=S.pts||[5,3,1];delete S.pass;delete S.ph;S.news=Array.isArray(S.news)?S.news:[];S.slides=Array.isArray(S.slides)?S.slides:[];S.sched=Array.isArray(S.sched)?S.sched:[];S.onsched=Array.isArray(S.onsched)?S.onsched:[]}
+function norm(){S.houses=S.houses||[];S.comps=S.comps||[];S.gallery=S.gallery||[];S.parts=S.parts||[];S.gparts=S.gparts||[];S.tparts=S.tparts||[];S.tpl=S.tpl||1;S.tplOn=S.tplOn||[true,true,true];S.tplBg=S.tplBg||[null,null,null];S.set={...DEF,...(S.set||{})};Object.keys(OLD).forEach(k=>{if(S.set[k]===OLD[k])S.set[k]=DEF[k]});S.pts=S.pts||[5,3,1];delete S.pass;delete S.ph;S.news=Array.isArray(S.news)?S.news:[];S.slides=Array.isArray(S.slides)?S.slides:[];S.sched=Array.isArray(S.sched)?S.sched:[];S.onsched=Array.isArray(S.onsched)?S.onsched:[]}
 const imgPath=u=>{u=String(u||"");return u.startsWith("data:")?UP[u]:(u.startsWith("/api/img?id=")?u:null)};
 async function dataOut(){const o=JSON.parse(JSON.stringify(S));delete o.pass;delete o.ph;o.v=1;const jobs=[],fix=(v,set)=>{if(v&&String(v).startsWith("data:"))jobs.push([v,set])};o.gallery.forEach((v,i)=>fix(v,n=>o.gallery[i]=n));o.tplBg.forEach((v,i)=>fix(v,n=>o.tplBg[i]=n));fix(o.set.logo,n=>o.set.logo=n);(o.slides||[]).forEach((v,i)=>fix(v,n=>o.slides[i]=n));o.comps.forEach(cp=>fix(cp.poster,n=>cp.poster=n));(o.parts||[]).forEach(p=>fix(p.img,n=>p.img=n));let k=0;for(const[v,set]of jobs){if(UP[v]){set(UP[v]);continue}toast("Uploading image "+(++k)+"…");const r=await fetch("/api/img",{method:"POST",headers:AH(),body:JSON.stringify({dataUrl:v})});if(r.status===401)throw new Error("wrong password — log in again");if(!r.ok)throw new Error("image upload failed ("+r.status+")");const j=await r.json();UP[v]=j.path;set(j.path)}return o}
 async function pubNow(){applyAll();toast("Updating…");try{const o=await dataOut();const r=await fetch("/api/data",{method:"POST",headers:AH(),body:JSON.stringify(o)});if(r.status===401){lock();return toast("Session expired — log in again")}if(!r.ok)throw new Error("server error "+r.status);const j=await r.json();S.upd=j.upd;DIRTY=false;bar();for(const p of PD.splice(0)){try{await fetch(p,{method:"DELETE",headers:AH()})}catch(e){}}toast("Updated — visible on every phone in a few seconds")}catch(e){toast("Could not update: "+((e&&e.message)||e))}}
@@ -173,7 +173,7 @@ addEventListener("scroll",fx,{passive:true});
 const cmp=id=>S.comps.find(x=>x.id==id),parseM=v=>String(v).split(/[,\s]+/).filter(x=>x!=="").map(Number).filter(x=>!isNaN(x));
 const AP={gn:(i,j,v)=>{const g=(S.gparts||[])[i];if(g&&v.trim())g.n=v.trim()},gh:(i,j,v)=>{const g=(S.gparts||[])[i];if(g)g.h=v},gc:(i,j,v)=>{const g=(S.gparts||[])[i];if(g)g.c=+v},nws:(i,j,v)=>{if(S.news&&S.news[i]!==undefined)S.news[i]=v},sset:(i,j,v)=>{S.set[i]=v},hn:(i,j,v)=>{v=v.trim();if(v&&v!==S.houses[i].n)ren(i,v)},hb:(i,j,v)=>{S.houses[i].b=+v||0},hc:(i,j,v)=>{const h=S.houses[+i];if(h)h.b=(+v||0)-earnedPoints(h)},
 pn:(i,j,v)=>{v=v.trim();const q=S.parts[i];if(!v||v===q.n)return;const o=q.n;q.n=v;S.comps.forEach(c=>c.res.forEach(r=>{if(r.name===o)r.name=v}))},ph:(i,j,v)=>{S.parts[i].h=v},pk:(i,j,v)=>{S.parts[i].k=v.trim()},
-rn:(i,j,v)=>{cmp(i).res[j].name=v},rh:(i,j,v)=>{cmp(i).res[j].h=v},rk:(i,j,v)=>{cmp(i).res[j].k=v.trim()},ct:(i,j,v)=>{cmp(i).type=v==="Group"?"Group":"Individual"},cn:(i,j,v)=>{if(v.trim())cmp(i).name=v.trim()},cp:(i,j,v)=>{const a=parseM(v);cmp(i).pts=a.length?a:null},
+rn:(i,j,v)=>{cmp(i).res[j].name=v},rh:(i,j,v)=>{cmp(i).res[j].h=v},rk:(i,j,v)=>{cmp(i).res[j].k=v.trim()},ct:(i,j,v)=>{cmp(i).type=(v==="Group"||v==="Team")?v:"Individual"},cn:(i,j,v)=>{if(v.trim())cmp(i).name=v.trim()},cp:(i,j,v)=>{const a=parseM(v);cmp(i).pts=a.length?a:null},
 pm:(i,j,v)=>{const a=parseM(v);if(a.length)S.pts=a},tpn:(i,j,v)=>{S.set.posterNote=v},ton:(i,j,v)=>{S.tplOn[i]=v},tdf:(i,j,v)=>{S.tpl=+v},tov:(i,j,v)=>{S.set.ov=(+v)/100},sdt:(i,j,v)=>{S.sched[i].d=v.trim()},sit:(i,j,v)=>{S.sched[i].r[j].i=v},stm:(i,j,v)=>{S.sched[i].r[j].t=v},spl:(i,j,v)=>{S.sched[i].r[j].p=v},ond:(i,j,v)=>{S.onsched[i].d=v.trim()},stg:(i,j,v)=>{const x=S.onsched[i];const old=onKey(x.r[j]);const nv=v.trim();if(!nv||nv===old||x.r.some(q=>onKey(q)===nv))return;x.r.forEach(q=>{if(onKey(q)===old)q.s=nv})},oni:(i,j,v)=>{S.onsched[i].r[j].i=v},ont:(i,j,v)=>{S.onsched[i].r[j].t=v}};
 function applyAll(){const els=[...document.querySelectorAll("#app input[data-a],#app select[data-a],#app textarea[data-a]")].sort((a,b)=>(a.dataset.a==="hc")-(b.dataset.a==="hc"));els.forEach(el=>{try{if(el.dataset.a==="hc"&&el.dataset.orig!==undefined&&el.value===el.dataset.orig)return;const t=el.type,v=t==="checkbox"?el.checked:t==="radio"?(el.checked?el.value:null):el.value;if(v===null)return;AP[el.dataset.a](el.dataset.i,el.dataset.j,v)}catch(e){}})}
 function confirmPoints(){const rows=document.querySelectorAll('#app input[data-a="hc"]');rows.forEach(el=>{const i=+el.dataset.i;AP.hn(i,null,document.querySelector(`#app input[data-a="hn"][data-i="${i}"]`)?.value||S.houses[i]?.n||"");if(el.value!==el.dataset.orig)AP.hc(i,null,el.value)});pointsNeedConfirm=false;save();render();toast("Team points confirmed. Press Update site to publish.")}
@@ -314,7 +314,7 @@ function admDash(){
 function teamsCard(){const s=S;s.houses=s.houses||[];return `<div class="card"><b>Teams</b> <span class="mu">(manually edit the current total points for each team)</span><div class="tbl"><table><tr><th>TEAM</th><th>CURRENT POINTS</th><th></th></tr>${s.houses.map((h,i)=>`<tr><td><input value="${esc(h.n)}" data-a="hn" data-i="${i}"></td><td><input type="number" min="0" step="1" style="width:110px" value="${standings().find(x=>x.n===h.n)?.p||0}" data-orig="${standings().find(x=>x.n===h.n)?.p||0}" data-a="hc" data-i="${i}" aria-label="Current points for ${esc(h.n)}"></td><td><button class="btn d" onclick="S.houses.splice(${i},1);save();render()">×</button></td></tr>`).join("")}</table></div><div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" onclick="confirmPoints()">✓ Confirm Team Points</button><span class="mu" style="font-size:12px">Confirm the edited totals before publishing.</span></div><br><br>
 <div class="row"><input id="hn" placeholder="New team name"><button class="btn" onclick="if($('#hn').value){S.houses.push({n:$('#hn').value,b:0});save();render()}">Add team</button></div></div>`}
 /* ===== Bulk add competitions (Excel / CSV or paste): Competition | Type ===== */
-function compBulkCard(){return `<div class="card" style="margin-top:12px"><b>Bulk add competitions</b> <span class="mu">(Excel / CSV or paste)</span><div class="mu" style="font-size:13px;margin:6px 0 10px">Columns: Competition | Type. Type must be Individual or Group. Paste rows from Excel, or upload an .xlsx / .csv file. Competitions whose name already exists are skipped.</div><textarea id="cbk" rows="4" placeholder="Qiraath	Individual"></textarea><br><br><div class="row" style="align-items:center"><button class="btn" onclick="cBulk()">Import pasted rows</button><input type="file" accept=".xlsx,.xls,.csv" onchange="cBulkFile(this.files[0]);this.value=''"></div></div>`}
+function compBulkCard(){return `<div class="card" style="margin-top:12px"><b>Bulk add competitions</b> <span class="mu">(Excel / CSV or paste)</span><div class="mu" style="font-size:13px;margin:6px 0 10px">Columns: Competition | Type. Type must be Individual, Group or Team. Paste rows from Excel, or upload an .xlsx / .csv file. Competitions whose name already exists are skipped.</div><textarea id="cbk" rows="4" placeholder="Qiraath	Individual"></textarea><br><br><div class="row" style="align-items:center"><button class="btn" onclick="cBulk()">Import pasted rows</button><input type="file" accept=".xlsx,.xls,.csv" onchange="cBulkFile(this.files[0]);this.value=''"></div></div>`}
 function cImport(rows){
   rows=rows.map(a=>a.map(x=>String(x==null?"":x).trim())).filter(a=>a.some(Boolean));
   if(rows.length&&/^comp/i.test(rows[0][0]||""))rows.shift();
@@ -322,14 +322,14 @@ function cImport(rows){
   rows.forEach(a=>{
     const name=a[0]||"",t=(a[1]||"").toLowerCase();
     if(!name)return;
-    const type=t==="individual"?"Individual":t==="group"?"Group":"";
+    const type=t==="individual"?"Individual":t==="group"?"Group":t==="team"?"Team":"";
     if(!type){bad++;return}
     if(S.comps.some(c=>c.name.toLowerCase()===name.toLowerCase())){dup++;return}
     S.comps.push({id:id++,type,name,res:[]});add++;
   });
   if(!add&&!dup&&!bad)return toast("No competitions found");
   save();render();
-  toast(add+" competitions added"+(dup?", "+dup+" already exist":"")+(bad?", "+bad+" skipped (Type must be Individual or Group)":"")+" — press Update site to publish");
+  toast(add+" competitions added"+(dup?", "+dup+" already exist":"")+(bad?", "+bad+" skipped (Type must be Individual, Group or Team)":"")+" — press Update site to publish");
 }
 function cBulk(){cImport(($("#cbk").value||"").split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(/\t|,/)))}
 function cBulkFile(f){
@@ -339,19 +339,19 @@ function cBulkFile(f){
   r.onload=()=>{try{const wb=XLSX.read(r.result,{type:"array"});cImport(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:false}))}catch(e){toast("Could not read that file")}};
   r.readAsArrayBuffer(f);
 }
-function addCompCard(){return `<div class="card"><b>Add competition</b><br><br><div class="row"><select id="ct"><option>Individual</option><option>Group</option></select><input id="cn" placeholder="Competition name"><button class="btn" onclick="addC()">Add</button></div></div>`}
+function addCompCard(){return `<div class="card"><b>Add competition</b><br><br><div class="row"><select id="ct"><option>Individual</option><option>Group</option><option>Team</option></select><input id="cn" placeholder="Competition name"><button class="btn" onclick="addC()">Add</button></div></div>`}
 
 // ===== Competitions list (admin): Individual & Group sections, Edit + Delete =====
 let CEDIT=null;
 function compManageCard(){
   const comps=S.comps||[];
-  const ind=comps.filter(c=>c.type!=="Group"), grp=comps.filter(c=>c.type==="Group");
+  const ind=comps.filter(c=>c.type!=="Group"&&c.type!=="Team"), grp=comps.filter(c=>c.type==="Group"), tm=comps.filter(c=>c.type==="Team");
   const sec=(title,list)=>`<div style="margin-top:18px"><b>${title}</b> <span class="mu">(${list.length})</span></div>`+(list.length?list.map(compRow).join(""):`<div class="mu" style="font-size:13px;margin:8px 0">No ${title.toLowerCase()} competitions yet.</div>`);
-  return `<div class="card"><b>All competitions</b> <span class="mu">(${comps.length})</span>${sec("Individual",ind)}${sec("Group",grp)}</div>`;
+  return `<div class="card"><b>All competitions</b> <span class="mu">(${comps.length})</span>${sec("Individual",ind)}${sec("Group",grp)}${sec("Team",tm)}</div>`;
 }
 function compRow(c){
   if(CEDIT===c.id){
-    return `<div class="card" style="margin-top:10px;background:var(--bg)"><div class="row"><input value="${esc(c.name)}" placeholder="Competition name" data-a="cn" data-i="${c.id}" oninput="cSync(${c.id},'cn',this.value)" style="font-weight:700"><select style="width:auto" data-a="ct" data-i="${c.id}" onchange="cSync(${c.id},'ct',this.value)"><option ${c.type==="Group"?"":"selected"}>Individual</option><option ${c.type==="Group"?"selected":""}>Group</option></select></div><div class="row" style="margin-top:8px"><input value="${esc((c.pts||[]).join(","))}" placeholder="Marks (blank = default)" title="Custom marks for this competition, e.g. 10,7,5. Blank = default" data-a="cp" data-i="${c.id}" oninput="cSync(${c.id},'cp',this.value)"></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="CEDIT=null;render()">Done</button><button class="btn d" onclick="cf(this,()=>delComp(${c.id}))">Delete</button></div></div>`;
+    return `<div class="card" style="margin-top:10px;background:var(--bg)"><div class="row"><input value="${esc(c.name)}" placeholder="Competition name" data-a="cn" data-i="${c.id}" oninput="cSync(${c.id},'cn',this.value)" style="font-weight:700"><select style="width:auto" data-a="ct" data-i="${c.id}" onchange="cSync(${c.id},'ct',this.value)"><option ${c.type==="Group"||c.type==="Team"?"":"selected"}>Individual</option><option ${c.type==="Group"?"selected":""}>Group</option><option ${c.type==="Team"?"selected":""}>Team</option></select></div><div class="row" style="margin-top:8px"><input value="${esc((c.pts||[]).join(","))}" placeholder="Marks (blank = default)" title="Custom marks for this competition, e.g. 10,7,5. Blank = default" data-a="cp" data-i="${c.id}" oninput="cSync(${c.id},'cp',this.value)"></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="CEDIT=null;render()">Done</button><button class="btn d" onclick="cf(this,()=>delComp(${c.id}))">Delete</button></div></div>`;
   }
   const st=c.pub?'<span class="pb">Published</span>':'<span class="mu" style="font-size:12px">Pending</span>';
   return `<div class="row" style="margin-top:10px;align-items:center;justify-content:space-between"><div><b>${esc(c.name)}</b> <span class="mu" style="font-size:12px">· Marks: ${(c.pts||S.pts).join(", ")}${c.pts?"":" (default)"} · ${(c.res||[]).length} result(s)</span> ${st}</div><div style="display:flex;gap:8px"><button class="btn s" style="padding:4px 14px" onclick="CEDIT=${c.id};render()">Edit</button><button class="btn d" style="padding:4px 14px" onclick="cf(this,()=>delComp(${c.id}))">Delete</button></div></div>`;
@@ -364,7 +364,7 @@ function cSync(id,key,v){
 function delComp(id){
   const c=S.comps.find(x=>x.id===id);if(!c)return;
   S.comps=S.comps.filter(x=>x.id!==id);
-  S.parts.forEach(p=>{p.comps=(p.comps||[]).filter(x=>x!==id)});S.gparts=(S.gparts||[]).filter(x=>x.c!==id);
+  S.parts.forEach(p=>{p.comps=(p.comps||[]).filter(x=>x!==id)});S.gparts=(S.gparts||[]).filter(x=>x.c!==id);S.tparts=(S.tparts||[]).filter(x=>x.c!==id);
   {const pth=imgPath(c.poster);if(pth)PD.push(pth)}
   if(CEDIT===id)CEDIT=null;
   save();render();toast("Competition deleted — press Update site to publish");
@@ -373,11 +373,11 @@ function delComp(id){
 // ===== Results: published results list with Edit (name, type, marks, positions, participants, poster) =====
 // Edits go to a draft (RED) and reach S only on "Save changes", so applyAll() never sees the editor's inputs.
 let REDIT=null,RED=null;
-function redPool(){const id=+RED.id;if(RED.type==='Group')return(S.gparts||[]).filter(g=>g.c===id).map(g=>({n:g.n,k:'',h:g.h}));const l=S.parts.filter(p=>(p.comps||[]).includes(id));return l.length?l:S.parts}
-function redOpen(id){const c=cmp(id);if(!c)return;RED={id:c.id,name:c.name,type:c.type==='Group'?'Group':'Individual',pts:(c.pts||[]).join(','),poster:c.poster||null,rows:(c.res||[]).slice().sort((a,b)=>a.pos-b.pos).map(r=>({pos:r.pos,name:r.name,k:resK(r)||'',h:r.h||''}))};REDIT=c.id;render()}
+function redPool(){const id=+RED.id;if(RED.type==='Team')return(S.tparts||[]).filter(g=>g.c===id).map(g=>({n:g.n,k:'',h:g.h}));if(RED.type==='Group')return(S.gparts||[]).filter(g=>g.c===id).map(g=>({n:g.n,k:'',h:g.h}));const l=S.parts.filter(p=>(p.comps||[]).includes(id));return l.length?l:S.parts}
+function redOpen(id){const c=cmp(id);if(!c)return;RED={id:c.id,name:c.name,type:c.type==='Group'||c.type==='Team'?c.type:'Individual',pts:(c.pts||[]).join(','),poster:c.poster||null,rows:(c.res||[]).slice().sort((a,b)=>a.pos-b.pos).map(r=>({pos:r.pos,name:r.name,k:resK(r)||'',h:r.h||''}))};REDIT=c.id;render()}
 function redCancel(){REDIT=null;RED=null;render()}
 function redRow(i,k,v){if(RED&&RED.rows[i])RED.rows[i][k]=v}
-function redPick(i,v){if(!RED||!RED.rows[i])return;const r=RED.rows[i],t=String(v).trim().toLowerCase();if(t&&RED.rows.some((x,j)=>j!==i&&String(x.name).trim().toLowerCase()===t)){alert('This participant already has a position in this competition. One participant can take only one position.');r.name='';render();return}r.name=String(v).trim();const id=+RED.id,p=RED.type==='Group'?(S.gparts||[]).find(g=>g.c===id&&String(g.n).toLowerCase()===t):S.parts.find(x=>String(x.n).toLowerCase()===t);if(p){if(p.h)r.h=p.h;if(RED.type!=='Group')r.k=p.k||''}render()}
+function redPick(i,v){if(!RED||!RED.rows[i])return;const r=RED.rows[i],t=String(v).trim().toLowerCase();if(t&&RED.rows.some((x,j)=>j!==i&&String(x.name).trim().toLowerCase()===t)){alert('This participant already has a position in this competition. One participant can take only one position.');r.name='';render();return}r.name=String(v).trim();const id=+RED.id,p=RED.type==='Team'?(S.tparts||[]).find(g=>g.c===id&&String(g.n).toLowerCase()===t):RED.type==='Group'?(S.gparts||[]).find(g=>g.c===id&&String(g.n).toLowerCase()===t):S.parts.find(x=>String(x.n).toLowerCase()===t);if(p){if(p.h)r.h=p.h;if(RED.type==='Individual')r.k=p.k||''}render()}
 function redAdd(){if(!RED)return;const top=RED.rows.reduce((m,r)=>Math.max(m,+r.pos||0),0);RED.rows.push({pos:top+1,name:'',k:'',h:''});render()}
 function redDel(i){if(!RED)return;RED.rows.splice(i,1);render()}
 function redNoPoster(){if(!RED)return;RED.poster=null;render()}
@@ -407,10 +407,10 @@ function redSave(){
 }
 function redDelete(){if(!RED)return render();const id=RED.id;REDIT=null;RED=null;delComp(id)}
 function redEditor(c){
-  const grp=RED.type==='Group',pool=redPool();
+  const grp=RED.type==='Group'||RED.type==='Team',pool=redPool();
   const rows=RED.rows.map((r,i)=>`<div class="row" style="margin-bottom:8px;align-items:center"><input type="number" min="1" value="${esc(r.pos)}" title="Position" aria-label="Position" style="flex:0 0 70px;min-width:70px" onchange="redRow(${i},'pos',this.value)"><input list="red-pl" value="${esc(r.name)}" placeholder="${grp?'Group / participant name':'Participant name (type or pick)'}" aria-label="Participant" style="flex:1 1 180px;min-width:140px" onchange="redPick(${i},this.value)"><input value="${esc(r.k)}" placeholder="${grp?'Class(es) e.g. BCA 2, BA 1':'Class'}" aria-label="Class" style="flex:0 0 ${grp?190:110}px;min-width:90px" onchange="redRow(${i},'k',this.value)"><select style="width:auto" aria-label="Team" onchange="redRow(${i},'h',this.value)"><option value="">Select team</option>${hsel(r.h)}</select><button class="btn d" style="padding:2px 10px" onclick="redDel(${i})" aria-label="Remove position">×</button></div>`).join('');
   return `<div class="card" style="margin-top:12px;background:var(--bg)">
-<div class="row" style="align-items:center"><input value="${esc(RED.name)}" placeholder="Competition name" aria-label="Competition name" style="font-weight:700;flex:1 1 220px" oninput="RED.name=this.value"><select style="width:auto" aria-label="Competition type" onchange="RED.type=this.value;render()"><option ${grp?'':'selected'}>Individual</option><option ${grp?'selected':''}>Group</option></select></div>
+<div class="row" style="align-items:center"><input value="${esc(RED.name)}" placeholder="Competition name" aria-label="Competition name" style="font-weight:700;flex:1 1 220px" oninput="RED.name=this.value"><select style="width:auto" aria-label="Competition type" onchange="RED.type=this.value;render()"><option ${grp?'':'selected'}>Individual</option><option ${RED.type==='Group'?'selected':''}>Group</option><option ${RED.type==='Team'?'selected':''}>Team</option></select></div>
 <div class="row" style="margin-top:8px"><input value="${esc(RED.pts)}" placeholder="Marks (blank = default ${esc(S.pts.join(','))})" title="Custom marks for this competition, e.g. 10,7,5. Blank = default" aria-label="Marks" oninput="RED.pts=this.value"></div>
 <div class="mu" style="font-size:13px;margin:14px 0 8px"><b>Positions</b> — change a number to move someone, pick a different participant, or add and remove positions. Two people may share a number.</div>
 ${rows||'<div class="mu" style="font-size:13px;margin-bottom:8px">No positions. Add one below.</div>'}
@@ -423,7 +423,7 @@ ${rows||'<div class="mu" style="font-size:13px;margin-bottom:8px">No positions. 
 }
 function redItem(c){
   const top=(c.res||[]).slice().sort((a,b)=>a.pos-b.pos).slice(0,3).map(r=>`${r.pos}. ${esc(r.name)}`).join(' · ');
-  return `<div class="row" style="margin-top:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>${esc(c.name)}</b> <span class="mu" style="font-size:12px">· ${c.type==='Group'?'Group':'Individual'} · Marks: ${(c.pts||S.pts).join(', ')}${c.pts?'':' (default)'} · ${(c.res||[]).length} position(s)${c.poster?' · poster':''}</span><div class="mu" style="font-size:12px;margin-top:2px">${top}</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pb">Published</span><button class="btn s" style="padding:4px 14px" onclick="redOpen(${c.id})">Edit</button></div></div>`;
+  return `<div class="row" style="margin-top:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>${esc(c.name)}</b> <span class="mu" style="font-size:12px">· ${c.type==='Group'||c.type==='Team'?c.type:'Individual'} · Marks: ${(c.pts||S.pts).join(', ')}${c.pts?'':' (default)'} · ${(c.res||[]).length} position(s)${c.poster?' · poster':''}</span><div class="mu" style="font-size:12px;margin-top:2px">${top}</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pb">Published</span><button class="btn s" style="padding:4px 14px" onclick="redOpen(${c.id})">Edit</button></div></div>`;
 }
 function redListCard(){
   const list=pubList();
@@ -442,7 +442,7 @@ function rgInfoHtml(p,name){
   return String(name||"").trim()?`<span class="mu" style="font-size:13px">Not in Participants</span>`:`<span class="mu" style="font-size:13px">Class &amp; team fill in automatically</span>`;
 }
 function rgRowHtml(i){
-  const g=RG.sub==="grp",v=RG.rows[i]||"",p=g?rgFindP(v):null;
+  const g=RG.sub!=="ind",v=RG.rows[i]||"",p=g?rgFindP(v):null;
   const name=`<input ${g?"":'list="rg-dl"'} class="rg-name" value="${esc(v)}" placeholder="${g?"Type participant name":"Choose participant name"}" oninput="rgName(${i},this.value)" aria-label="Participant name">`;
   const teamSel=`<select class="rg-team" aria-label="Team" onchange="RG.teams[${i}]=this.value" ${p?"disabled":""}><option value="">Select Team</option>${S.houses.map(h=>{const sel=(p?p.h:RG.teams[i])===h.n;return `<option value="${esc(h.n)}"${sel?" selected":""}>${esc(h.n)}</option>`}).join("")}</select>`;
   const mid=g?teamSel:`<div class="rg-info">${rgInfoHtml(p,v)}</div>`;
@@ -452,7 +452,7 @@ function rgName(i,v){
   RG.rows[i]=v;
   const row=document.querySelector(`.rg-row[data-rg="${i}"]`);if(!row)return;
   const p=rgFindP(v);
-  if(RG.sub==="grp"){const sel=row.querySelector(".rg-team");if(p){sel.value=p.h||"";sel.disabled=true}else{sel.disabled=false;sel.value=RG.teams[i]||""}}
+  if(RG.sub!=="ind"){const sel=row.querySelector(".rg-team");if(p){sel.value=p.h||"";sel.disabled=true}else{sel.disabled=false;sel.value=RG.teams[i]||""}}
   else{const info=row.querySelector(".rg-info");if(info)info.innerHTML=rgInfoHtml(p,v)}
 }
 function rgAdd(){RG.rows.push("");RG.teams.push("");render()}
@@ -461,20 +461,20 @@ function rgDel(i){
   render();
 }
 function regSection(){
-  const g=RG.sub==="grp",list=g?grpComps():indComps();
-  const tabs=`<div class="rg-tabs" role="tablist"><button type="button" class="${g?"":"on"}" onclick="rgSub('ind')">Individual</button><button type="button" class="${g?"on":""}" onclick="rgSub('grp')">Group</button></div>`;
+  const g=RG.sub!=="ind",list=g?(RG.sub==="team"?teamComps():grpComps()):indComps();
+  const tabs=`<div class="rg-tabs" role="tablist"><button type="button" class="${g?"":"on"}" onclick="rgSub('ind')">Individual</button><button type="button" class="${RG.sub==="grp"?"on":""}" onclick="rgSub('grp')">Group</button><button type="button" class="${RG.sub==="team"?"on":""}" onclick="rgSub('team')">Team</button></div>`;
   const comp=`<div class="card"><label class="pp-l" for="rg-c">Competition</label>${list.length
     ?`<select id="rg-c" onchange="RG.comp=this.value"><option value="">Choose Competition</option>${list.map(c=>`<option value="${c.id}"${String(c.id)===String(RG.comp)?" selected":""}>${esc(c.name)}</option>`).join("")}</select>`
-    :`<div class="mu pp-hint">No ${g?"Group":"Individual"} competitions yet. Create one on the Competitions page.</div>`}</div>`;
+    :`<div class="mu pp-hint">No ${RG.sub==="team"?"Team":g?"Group":"Individual"} competitions yet. Create one on the Competitions page.</div>`}</div>`;
   const body=`<div class="card" style="margin-top:12px"><div class="pp-l">${g?"Participants (team is chosen automatically)":"Participants (class and team are chosen automatically)"}</div><div class="rg-list">${RG.rows.map((_,i)=>rgRowHtml(i)).join("")}</div><div class="rg-acts"><button type="button" class="btn s" onclick="rgAdd()">${ico("plus",16)} Add another participant</button><button type="button" class="btn" onclick="rgSave()">Register</button></div></div>`;
   const dl=g?"":`<datalist id="rg-dl">${S.parts.map(p=>`<option value="${esc(p.n)}"></option>`).join("")}</datalist>`;
   return `<section class="ash-page" data-p="reg"${ASEC==="reg"?"":" hidden"}><h2>Registration</h2><div class="mu ash-sub">Register participants for competitions</div>${tabs}${comp}${body}${dl}</section>`;
 }
 function rgSave(){
-  const g=RG.sub==="grp",cid=+RG.comp;
+  const g=RG.sub!=="ind",cid=+RG.comp;
   const c=S.comps.find(x=>x.id===cid);
   if(!c)return toast("Choose a competition");
-  if((c.type==="Group")!==g)return toast(g?"Choose a Group competition":"Choose an Individual competition");
+  const want=RG.sub==="team"?"Team":RG.sub==="grp"?"Group":"Individual";if(c.type!==want)return toast("Choose a "+want+" competition");
   const seen=new Set(),items=[],errs=[];
   RG.rows.forEach((raw,i)=>{
     const n=String(raw||"").trim();if(!n)return;
@@ -489,10 +489,11 @@ function rgSave(){
   if(!items.length)return toast("Add at least one participant");
   let added=0,skipped=0;
   if(g){
-    S.gparts=S.gparts||[];
+    const store=RG.sub==="team"?"tparts":"gparts";
+    S[store]=S[store]||[];
     items.forEach(it=>{
-      if(S.gparts.some(x=>x.c===cid&&x.n.toLowerCase()===it.n.toLowerCase())){skipped++;return}
-      S.gparts.push({n:it.n,c:cid,h:it.h});added++;
+      if(S[store].some(x=>x.c===cid&&x.n.toLowerCase()===it.n.toLowerCase())){skipped++;return}
+      S[store].push({n:it.n,c:cid,h:it.h});added++;
     });
   }else{
     items.forEach(({p})=>{
@@ -531,18 +532,19 @@ function addC(){if(!$("#cn").value)return;S.comps.push({id:Date.now(),type:$("#c
 let upP=null;
 const hopts=()=>S.houses.map(h=>`<option>${esc(h.n)}</option>`).join("");
 function usedNames(){return [...document.querySelectorAll("#rws .pn")].map(x=>x.value.trim().toLowerCase()).filter(Boolean)}
-function plopts(live){const id=$("#rc")?$("#rc").value:(S.comps.filter(c=>!c.pub)[0]||{}).id;const cmp=S.comps.find(c=>c.id===+id);let l;if(cmp&&cmp.type==="Group"){l=(S.gparts||[]).filter(g=>g.c===+id).map(g=>({n:g.n,k:"",h:g.h}))}else{l=S.parts.filter(p=>p.comps.includes(+id));if(!l.length)l=S.parts}if(live){const u=usedNames();l=l.filter(p=>!u.includes(p.n.toLowerCase()))}return l.map(p=>`<option value="${esc(p.n)}">${esc(p.k?kd(p.k)+" • "+p.h:p.h)}</option>`).join("")}
-let GRP=false;function grpUI(){const c=S.comps.find(x=>x.id==($("#rc")||{}).value);GRP=!!c&&c.type==="Group";document.querySelectorAll("#rws .pn").forEach(e=>e.placeholder=GRP?"Group / participant name":"Participant name (type or pick)");document.querySelectorAll("#rws .pk").forEach(e=>{e.placeholder=GRP?"Class(es) e.g. BCA 2, BA 1":"Class";e.style.flex="0 0 "+(GRP?190:110)+"px"})}
+function plopts(live){const id=$("#rc")?$("#rc").value:(S.comps.filter(c=>!c.pub)[0]||{}).id;const cmp=S.comps.find(c=>c.id===+id);let l;if(cmp&&(cmp.type==="Group"||cmp.type==="Team")){l=((cmp.type==="Team"?S.tparts:S.gparts)||[]).filter(g=>g.c===+id).map(g=>({n:g.n,k:"",h:g.h}))}else{l=S.parts.filter(p=>p.comps.includes(+id));if(!l.length)l=S.parts}if(live){const u=usedNames();l=l.filter(p=>!u.includes(p.n.toLowerCase()))}return l.map(p=>`<option value="${esc(p.n)}">${esc(p.k?kd(p.k)+" • "+p.h:p.h)}</option>`).join("")}
+let GRP=false;function grpUI(){const c=S.comps.find(x=>x.id==($("#rc")||{}).value);GRP=!!c&&(c.type==="Group"||c.type==="Team");document.querySelectorAll("#rws .pn").forEach(e=>e.placeholder=GRP?"Group / participant name":"Participant name (type or pick)");document.querySelectorAll("#rws .pk").forEach(e=>{e.placeholder=GRP?"Class(es) e.g. BCA 2, BA 1":"Class";e.style.flex="0 0 "+(GRP?190:110)+"px"})}
 const rowHtml=n=>`<div class="row pr" style="margin-bottom:8px"><input type="number" class="pp" value="${n}" style="flex:0 0 70px;min-width:70px" title="Position"><input class="pn" list="pl" placeholder="${GRP?"Group / participant name":"Participant name (type or pick)"}" onchange="pick(this)"><input class="pk" placeholder="${GRP?"Class(es) e.g. BCA 2, BA 1":"Class"}" style="flex:0 0 ${GRP?190:110}px;min-width:90px"><select class="ph">${hopts()}</select></div>`;
-function pubCard(){const f0=S.comps.filter(c=>!c.pub)[0];GRP=!!f0&&f0.type==="Group";return `<div class="card"><b>Publish results</b> <span class="mu">(marks follow the Mark format; add as many positions as needed)</span><br><br><select id="rc" onchange="$('#pl').innerHTML=plopts(true);grpUI()">${S.comps.filter(c=>!c.pub).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><datalist id="pl">${plopts()}</datalist><br><br><div id="rws">${[1,2,3].map(rowHtml).join("")}</div><button class="btn s" onclick="addRow()">+ Add position</button><br><br><b>Result poster</b> <span class="mu">(optional)</span><br><br><input type="file" accept="image/*" onchange="pp(this.files[0])"><br><br><button class="btn" onclick="addR()">Publish</button></div>`}
+function pubCard(){const f0=S.comps.filter(c=>!c.pub)[0];GRP=!!f0&&(f0.type==="Group"||f0.type==="Team");return `<div class="card"><b>Publish results</b> <span class="mu">(marks follow the Mark format; add as many positions as needed)</span><br><br><select id="rc" onchange="$('#pl').innerHTML=plopts(true);grpUI()">${S.comps.filter(c=>!c.pub).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><datalist id="pl">${plopts()}</datalist><br><br><div id="rws">${[1,2,3].map(rowHtml).join("")}</div><button class="btn s" onclick="addRow()">+ Add position</button><br><br><b>Result poster</b> <span class="mu">(optional)</span><br><br><input type="file" accept="image/*" onchange="pp(this.files[0])"><br><br><button class="btn" onclick="addR()">Publish</button></div>`}
 function addRow(){const r=$("#rws");r.insertAdjacentHTML("beforeend",rowHtml(r.children.length+1));grpUI()}
-function pick(el){const v=el.value.trim().toLowerCase();if(v&&[...document.querySelectorAll("#rws .pn")].some(x=>x!==el&&x.value.trim().toLowerCase()===v)){alert("This participant already has a position in this competition. One participant can take only one position.");el.value="";$("#pl").innerHTML=plopts(true);return}const cid=+($("#rc")?$("#rc").value:0);const cmp=S.comps.find(c=>c.id===cid);const isG=!!cmp&&cmp.type==="Group";const p=isG?(S.gparts||[]).find(g=>g.c===cid&&g.n.toLowerCase()===el.value.trim().toLowerCase()):S.parts.find(x=>x.n.toLowerCase()===el.value.trim().toLowerCase());if(p){const w=el.closest(".pr");w.querySelector(".ph").value=p.h;w.querySelector(".pk").value=isG?"":(p.k||"")}$("#pl").innerHTML=plopts(true)}
+function pick(el){const v=el.value.trim().toLowerCase();if(v&&[...document.querySelectorAll("#rws .pn")].some(x=>x!==el&&x.value.trim().toLowerCase()===v)){alert("This participant already has a position in this competition. One participant can take only one position.");el.value="";$("#pl").innerHTML=plopts(true);return}const cid=+($("#rc")?$("#rc").value:0);const cmp=S.comps.find(c=>c.id===cid);const isG=!!cmp&&(cmp.type==="Group"||cmp.type==="Team");const p=isG?((cmp.type==="Team"?S.tparts:S.gparts)||[]).find(g=>g.c===cid&&g.n.toLowerCase()===el.value.trim().toLowerCase()):S.parts.find(x=>x.n.toLowerCase()===el.value.trim().toLowerCase());if(p){const w=el.closest(".pr");w.querySelector(".ph").value=p.h;w.querySelector(".pk").value=isG?"":(p.k||"")}$("#pl").innerHTML=plopts(true)}
 function pp(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);upP=c.toDataURL("image/jpeg",.75)};im.src=r.result};r.readAsDataURL(f)}
 function addR(){const c=S.comps.find(x=>x.id==$("#rc").value);if(!c)return;if(c.pub)return alert("Results for this competition are already published.");const seen=new Set();for(const x of document.querySelectorAll(".pn")){const k=x.value.trim().toLowerCase();if(!k)continue;if(seen.has(k))return alert("\""+x.value.trim()+"\" is added more than once. One participant can take only one position.");seen.add(k)}let n=0;document.querySelectorAll(".pr").forEach(r=>{const nm=r.querySelector(".pn").value.trim();if(!nm)return;c.res.push({pos:+r.querySelector(".pp").value||1,name:nm,h:r.querySelector(".ph").value,k:r.querySelector(".pk").value.trim()});n++});if(upP){c.poster=upP;upP=null;n++}if(!n)return alert("Nothing to publish");if(!c.pub)c.pub=Date.now();save();render()}
 // ===== Participants: Individual / Group split =====
 let PSUB="ind";
 const grpComps=()=>S.comps.filter(c=>c.type==="Group");
-const indComps=()=>S.comps.filter(c=>c.type!=="Group");
+const indComps=()=>S.comps.filter(c=>c.type!=="Group"&&c.type!=="Team");
+const teamComps=()=>S.comps.filter(c=>c.type==="Team");
 // ===== Participants page: table + "New Participant" drawer =====
 let PQ="",PFY="",PFT="",PLIM=50,PM=null;
 const YEARS=["1st Year","2nd Year","3rd Year"];
@@ -595,9 +597,9 @@ function ppTable(){
 <div class="pp-tw"><div class="tbl"><table class="pp-t"><thead><tr><th>Name</th><th>Class</th><th>Team</th><th class="pp-c-g">Competitions</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="pp-tb">${ppRows()}</tbody></table></div><div class="pp-foot" id="pp-cnt">${ppCount()}</div></div>`;
 }
 function partsSection(){
-  const g=PSUB==="grp";
-  const head=`<div class="pp-head"><div><h2>${g?"Group Participants":"Participants"}</h2><div class="mu ash-sub">${g?"Manage groups and their competitions":"Manage registrations"}</div></div><div class="pp-act">${g?`<button type="button" class="btn s" onclick="PSUB='ind';render()">← Participants</button><button type="button" class="btn s" onclick="gImportModal()">${ico("upload",16)} Import</button><button type="button" class="btn" onclick="gOpen()">${ico("plus",16)} New Group</button>`:`<button type="button" class="btn s" onclick="ppImport()">${ico("upload",16)} Import</button><button type="button" class="btn s" onclick="PSUB='grp';render()">Groups</button><button type="button" class="btn" onclick="ppOpen()">${ico("plus",16)} New Participant</button>`}</div></div>`;
-  return `<section class="ash-page" data-p="part"${ASEC==="part"?"":" hidden"}>${head}${g?gTable():importCard()+ppTable()}</section>`;
+  const g=PSUB==="grp", t=PSUB==="team";
+  const head=`<div class="pp-head"><div><h2>${g?"Group Participants":t?"Team Participants":"Participants"}</h2><div class="mu ash-sub">${g?"Manage groups and their competitions":t?"Manage teams and their competitions":"Manage registrations"}</div></div><div class="pp-act">${g||t?`<button type="button" class="btn s" onclick="PSUB='ind';render()">← Participants</button><button type="button" class="btn s" onclick="${g?"gImportModal()":"tImportModal()"}">${ico("upload",16)} Import</button><button type="button" class="btn" onclick="${g?"gOpen()":"tOpen()"}">${ico("plus",16)} ${g?"New Group":"New Team"}</button>`:`<button type="button" class="btn s" onclick="ppImport()">${ico("upload",16)} Import</button><button type="button" class="btn s" onclick="PSUB='grp';render()">Groups</button><button type="button" class="btn s" onclick="PSUB='team';render()">Teams</button><button type="button" class="btn" onclick="ppOpen()">${ico("plus",16)} New Participant</button>`}</div></div>`;
+  return `<section class="ash-page" data-p="part"${ASEC==="part"?"":" hidden"}>${head}${g?gTable():t?tTable():importCard()+ppTable()}</section>`;
 }
 
 /* ---------- drawer ---------- */
@@ -786,6 +788,160 @@ function gImportModal(){
 <textarea id="gbk" rows="5" placeholder="Group Song\tFathima Finsha and team\tTeam Zahora"></textarea><br><br>
 <div class="row" style="align-items:center"><button type="button" class="btn" onclick="gBulk()">Import pasted rows</button><input type="file" accept=".xlsx,.xls,.csv" onchange="gBulkFile(this.files[0]);this.value=''"></div></div>`;
   document.body.appendChild(el);document.body.style.overflow="hidden";noSpell(el);
+}
+
+
+/* ---------- Teams (table + "New Team" drawer) ---------- */
+let TQ="",TFT="",TFC="",TLIM=50,TM=null;
+const tKey=(n,h)=>String(n||"").trim().toLowerCase()+"|"+(h||"");
+function tAll(){
+  const m=new Map();
+  (S.tparts||[]).forEach(x=>{const k=tKey(x.n,x.h);let g=m.get(k);if(!g){g={k,n:x.n,h:x.h,cs:[]};m.set(k,g)}if(x.c!=null&&!g.cs.includes(x.c))g.cs.push(x.c)});
+  return [...m.values()];
+}
+const tCn=id=>(S.comps.find(c=>c.id===id)||{}).name||"";
+function tList(){
+  const q=TQ.trim().toLowerCase();
+  return tAll().map((g,i)=>({g,i})).filter(({g})=>(!TFT||g.h===TFT)&&(!TFC||g.cs.includes(+TFC))&&(!q||[g.n,g.h,...g.cs.map(tCn)].some(v=>String(v||"").toLowerCase().includes(q))));
+}
+function tRows(){
+  if(!(S.tparts||[]).length)return `<tr><td colspan="4" class="pp-empty">No teams yet. Press <b>New Team</b> to add one.</td></tr>`;
+  const L=tList();
+  if(!L.length)return `<tr><td colspan="4" class="pp-empty">No teams match your search or filters.</td></tr>`;
+  return L.slice(0,TLIM).map(({g,i})=>`<tr><td><div class="pp-nm"><span class="pp-av" aria-hidden="true">${esc(ppInit(g.n))}</span><b>${esc(g.n)}</b></div></td><td>${esc(g.h||"—")}</td><td><div class="pp-chs">${g.cs.length?g.cs.map(c=>`<span class="pp-chp">${esc(tCn(c))}</span>`).join(""):"—"}</div></td><td class="pp-c-m"><button type="button" class="pp-dots" aria-label="Actions for ${esc(g.n)}" aria-haspopup="menu" onclick="ppMenu(event,${i},'t')">${ico("dots",18)}</button></td></tr>`).join("")
+    +(L.length>TLIM?`<tr><td colspan="4" class="pp-more"><button type="button" class="btn s" onclick="TLIM+=50;tRefresh()">Show more (${L.length-TLIM} left)</button></td></tr>`:"");
+}
+function tCount(){const n=tList().length,t=tAll().length;return `Showing ${Math.min(n,TLIM)} of ${n} team${n===1?"":"s"}${n!==t?" (filtered from "+t+")":""}`}
+function tRefresh(){const b=$("#t-tb");if(b)b.innerHTML=tRows();const c=$("#t-cnt");if(c)c.textContent=tCount()}
+function tTable(){
+  const so=(list,v,all)=>`<option value="">${all}</option>`+list.map(([val,t])=>`<option value="${esc(val)}"${String(val)===String(v)?" selected":""}>${esc(t)}</option>`).join("");
+  return `<div class="pp-bar"><div class="pp-sbox">${ico("search",16)}<input type="search" value="${esc(TQ)}" placeholder="Search teams…" aria-label="Search teams" oninput="TQ=this.value;TLIM=50;tRefresh()"></div>
+<div class="pp-fl"><select aria-label="Filter by competition" onchange="TFC=this.value;TLIM=50;tRefresh()">${so(teamComps().map(c=>[c.id,c.name]),TFC,"All Competitions")}</select><select aria-label="Filter by team" onchange="TFT=this.value;TLIM=50;tRefresh()">${so(S.houses.map(h=>[h.n,h.n]),TFT,"All Teams")}</select></div></div>
+<div class="pp-tw"><div class="tbl"><table class="pp-t"><thead><tr><th>Name</th><th>Team</th><th>Competitions</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="t-tb">${tRows()}</tbody></table></div><div class="pp-foot" id="t-cnt">${tCount()}</div></div>`;
+}
+function tOpen(i){
+  const g=i==null?null:tAll()[i];
+  TM=g?{key:g.k,n:g.n,h:g.h,cs:[...g.cs]}:{key:null,n:"",h:"",cs:[]};
+  ppMenuX();tDrawer();
+}
+function tAddComp(){
+  const v=($("#t-cn")||{}).value;const n=(v||"").trim();
+  if(!n)return toast("Type the competition name");
+  if(S.comps.some(c=>c.name.toLowerCase()===n.toLowerCase()))return toast("A competition with that name already exists");
+  const id=Date.now();S.comps.push({id,type:"Team",name:n,res:[]});TM.cs.push(id);save();tDrawer();
+}
+function tComp(id,on){TM.cs=TM.cs.filter(x=>x!==id);if(on)TM.cs.push(id)}
+function tDrawer(){
+  const m=TM;if(!m)return;
+  let el=$("#pdr"),first=false;
+  if(!el||el.dataset.k!=="t"){
+    if(el)el.remove();
+    el=document.createElement("div");el.id="pdr";el.dataset.k="t";el.className="pp-ov";
+    el.addEventListener("mousedown",e=>{if(e.target===el)ppClose()});
+    document.body.appendChild(el);document.body.style.overflow="hidden";first=true;
+  }
+  const gc=teamComps(),ed=m.key!=null;
+  const comps=`<div class="pp-l">Competitions <span class="mu" style="font-weight:400;text-transform:none">(optional)</span></div>`+(gc.length?`<div class="pp-cs">${gc.map(c=>`<label><input type="checkbox"${m.cs.includes(c.id)?" checked":""} onchange="tComp(${c.id},this.checked)"> ${esc(c.name)}</label>`).join("")}</div>`:`<div class="mu pp-hint">No Team competitions yet. Add one below.</div>`)+`<div class="row pp-addc"><input id="t-cn" placeholder="Add a Team competition" maxlength="80" onkeydown="if(event.key==='Enter'){event.preventDefault();tAddComp()}"><button type="button" class="btn s" onclick="tAddComp()">${ico("plus",16)} Add</button></div><div class="mu pp-hint">Only Team-type competitions are listed here.</div>`;
+  el.innerHTML=`<aside class="pp-dr${first?" in":""}" role="dialog" aria-modal="true" aria-labelledby="pp-ttl"><header><h3 id="pp-ttl">${ed?"Edit Team":"New Team"}</h3><button type="button" class="pp-x" aria-label="Close" onclick="ppClose()">${ico("x",18)}</button></header>
+<div class="pp-bd"><label class="pp-l" for="t-n">Name</label><input id="t-n" value="${esc(m.n)}" maxlength="80" placeholder="Team name" oninput="TM.n=this.value"><label class="pp-l" for="t-t">Team</label><select id="t-t" onchange="TM.h=this.value"><option value="">Select Team</option>${S.houses.map(h=>`<option value="${esc(h.n)}"${h.n===m.h?" selected":""}>${esc(h.n)}</option>`).join("")}</select>${comps}</div>
+<div class="pp-ft"><button type="button" class="btn s" onclick="ppClose()">Cancel</button><button type="button" class="btn" onclick="tSave()">${ed?"Save changes":"Add team"}</button></div></aside>`;
+  noSpell(el);
+  if(first){const f=el.querySelector("input");if(f)f.focus()}
+}
+function tSave(){
+  const m=TM;if(!m)return;
+  const n=(m.n||"").trim();
+  if(!n)return toast("Type the team name");
+  if(!m.h)return toast("Select a team");
+  const nk=tKey(n,m.h);
+  if(nk!==m.key&&tAll().some(g=>g.k===nk))return toast("That team already exists in this team");
+  S.tparts=S.tparts||[];
+  const ed=m.key!=null;
+  if(ed){
+    const old=tAll().find(g=>g.k===m.key);
+    if(old&&(old.n!==n||old.h!==m.h))S.comps.forEach(c=>{if(c.type==="Team")(c.res||[]).forEach(r=>{if(r.name===old.n&&r.h===old.h){r.name=n;r.h=m.h}})});
+    S.tparts=S.tparts.filter(x=>tKey(x.n,x.h)!==m.key);
+  }
+  // Competitions are optional: a team saved with none is stored as one row with c:null
+  if(m.cs.length)m.cs.forEach(c=>S.tparts.push({n,c,h:m.h}));
+  else S.tparts.push({n,c:null,h:m.h});
+  ppClose();save();render();
+  toast((ed?"Team updated":"Team added")+" — press Update site to publish");
+}
+function tDel(i){
+  const g=tAll()[i];if(!g)return;
+  S.tparts=(S.tparts||[]).filter(x=>tKey(x.n,x.h)!==g.k);
+  save();render();toast("Team removed — press Update site to publish");
+}
+function tImportModal(){
+  ppClose();
+  const el=document.createElement("div");el.id="pdr";el.dataset.k="i";el.className="pp-ov pp-mid";
+  el.addEventListener("mousedown",e=>{if(e.target===el)ppClose()});
+  el.innerHTML=`<div class="card pp-imp" role="dialog" aria-modal="true" aria-labelledby="pp-ittl"><div class="pp-ih"><h3 id="pp-ittl">Import teams from Excel</h3><button type="button" class="pp-x" aria-label="Close" onclick="ppClose()">${ico("x",18)}</button></div>
+<div class="mu" style="font-size:13px;margin:8px 0 10px">Columns: Competition | Name | Team. Paste rows from Excel, or upload an .xlsx / .csv file. The competition must already exist as a Team competition. Missing teams are created automatically.</div>
+<textarea id="gbk" rows="5" placeholder="Team Song\tFathima Finsha and team\tTeam Zahora"></textarea><br><br>
+<div class="row" style="align-items:center"><button type="button" class="btn" onclick="tBulk()">Import pasted rows</button><input type="file" accept=".xlsx,.xls,.csv" onchange="tBulkFile(this.files[0]);this.value=''"></div></div>`;
+  document.body.appendChild(el);document.body.style.overflow="hidden";noSpell(el);
+}
+
+
+function tImport(rows){
+  const nz=v=>String(v==null?"":v).replace(/\uFEFF/g,"").replace(/\s+/g," ").trim();
+  rows=(rows||[]).map(a=>(a||[]).map(nz)).filter(a=>a.some(Boolean));
+  // Find the header row anywhere near the top (ignores title rows); otherwise read columns by position.
+  let ci=0,ni=1,ti=2,start=0;
+  const hi=rows.findIndex(a=>a.some(v=>/^(team\s+)?comp/i.test(v)));
+  if(hi>=0){
+    const hd=rows[hi].map(v=>v.toLowerCase());
+    const c=hd.findIndex(v=>/comp/.test(v));
+    const n=hd.findIndex((v,i)=>i!==c&&/name|participant|student|member|team/.test(v));
+    const t=hd.findIndex((v,i)=>i!==c&&i!==n&&/team|house/.test(v));
+    if(c>=0)ci=c;
+    if(n>=0)ni=n;
+    if(t>=0)ti=t;
+    start=hi+1;
+  }
+  S.tparts=S.tparts||[];
+  let add=0,noComp=0,noName=0,noTeam=0,newT=0,lastComp="";
+  const dups=[],missing=[],newTeams=[];
+  rows.slice(start).forEach(a=>{
+    // A competition name that is merged across several rows only appears on the first one.
+    let cn=a[ci]||"";
+    if(cn)lastComp=cn;else cn=lastComp;
+    const nm=a[ni]||"",tm=a[ti]||"";
+    if(!nm){noName++;return}
+    const c=cn?teamComps().find(x=>nz(x.name).toLowerCase()===cn.toLowerCase()):null;
+    if(!c){
+      if(cn){if(!missing.includes(cn))missing.push(cn)}else noComp++;
+      return;
+    }
+    if(!tm){noTeam++;return}
+    let team=S.houses.find(h=>nz(h.n).toLowerCase()===tm.toLowerCase());
+    if(!team){team={n:tm,b:0};S.houses.push(team);newT++;newTeams.push(tm)}
+    if(S.tparts.some(x=>x.c===c.id&&nz(x.n).toLowerCase()===nm.toLowerCase())){dups.push(nm);return}
+    S.tparts.push({n:nm,c:c.id,h:team.n});add++;
+  });
+  ppClose();save();render();
+  const parts=[add+" added"];
+  if(dups.length)parts.push(dups.length+" already listed");
+  if(missing.length)parts.push(missing.length+" skipped, competition not found as a Team competition: "+missing.slice(0,3).join(", ")+(missing.length>3?"…":""));
+  if(noComp)parts.push(noComp+" skipped, no competition");
+  if(noTeam)parts.push(noTeam+" skipped, no team");
+  if(noName)parts.push(noName+" skipped, no name");
+  if(newTeams.length)parts.push(newT+" new team"+(newT>1?"s":"")+" created: "+newTeams.slice(0,3).join(", ")+(newT>3?"…":""));
+  toast(parts.join(" · "));
+}
+function tBulk(){
+  const lines=($("#gbk").value||"").split(/\r?\n/).filter(l=>l.trim());
+  // Split on tabs first (Excel copy); only fall back to commas for plain CSV text.
+  tImport(lines.map(l=>l.includes("\t")?l.split("\t"):l.split(",")));
+}
+function tBulkFile(f){
+  if(!f)return;
+  if(!window.XLSX)return toast("Spreadsheet reader not loaded (needs internet)");
+  const r=new FileReader();
+  r.onload=()=>{try{const wb=XLSX.read(r.result,{type:"array"});tImport(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:false}))}catch(e){toast("Could not read that file")}};
+  r.readAsArrayBuffer(f);
 }
 
 /* ---------- import from Excel (modal) ---------- */
