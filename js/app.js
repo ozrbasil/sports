@@ -449,7 +449,14 @@ function rgInfoHtml(p,name){
   if(p)return `<span class="pp-chp">${esc(kd(p.k)||"—")}</span><span class="pp-chp">${esc(p.h||"—")}</span>`;
   return String(name||"").trim()?`<span class="mu" style="font-size:13px">Not in Participants</span>`:`<span class="mu" style="font-size:13px">Class &amp; team fill in automatically</span>`;
 }
+function teamNames(){const seen=new Set(),out=[];(S.tparts||[]).forEach(x=>{const k=String(x.n).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});return out}
+function rgTeamRow(i){
+  const v=RG.rows[i]||"";
+  const opts=teamNames().map(x=>`<option value="${esc(x.n)}"${x.n===v?" selected":""}>${esc(x.n)}${x.h?" • "+esc(x.h):""}</option>`).join("");
+  return `<div class="rg-row" data-rg="${i}"><select class="rg-name" aria-label="Team name" onchange="rgName(${i},this.value)"><option value="">Select team name</option>${opts}</select><button type="button" class="btn d rg-rm" onclick="rgDel(${i})" aria-label="Remove row">×</button></div>`;
+}
 function rgRowHtml(i){
+  if(RG.sub==="team")return rgTeamRow(i);
   const g=RG.sub!=="ind",v=RG.rows[i]||"",p=g?rgFindP(v):null;
   const name=`<input ${g?"":'list="rg-dl"'} class="rg-name" value="${esc(v)}" placeholder="${g?"Type participant name":"Choose participant name"}" oninput="rgName(${i},this.value)" aria-label="Participant name">`;
   const teamSel=`<select class="rg-team" aria-label="Team" onchange="RG.teams[${i}]=this.value" ${p?"disabled":""}><option value="">Select Team</option>${S.houses.map(h=>{const sel=(p?p.h:RG.teams[i])===h.n;return `<option value="${esc(h.n)}"${sel?" selected":""}>${esc(h.n)}</option>`}).join("")}</select>`;
@@ -458,6 +465,7 @@ function rgRowHtml(i){
 }
 function rgName(i,v){
   RG.rows[i]=v;
+  if(RG.sub==="team")return;
   const row=document.querySelector(`.rg-row[data-rg="${i}"]`);if(!row)return;
   const p=rgFindP(v);
   if(RG.sub!=="ind"){const sel=row.querySelector(".rg-team");if(p){sel.value=p.h||"";sel.disabled=true}else{sel.disabled=false;sel.value=RG.teams[i]||""}}
@@ -474,7 +482,7 @@ function regSection(){
   const comp=`<div class="card"><label class="pp-l" for="rg-c">Competition</label>${list.length
     ?`<select id="rg-c" onchange="RG.comp=this.value"><option value="">Choose Competition</option>${list.map(c=>`<option value="${c.id}"${String(c.id)===String(RG.comp)?" selected":""}>${esc(c.name)}</option>`).join("")}</select>`
     :`<div class="mu pp-hint">No ${RG.sub==="team"?"Team":g?"Group":"Individual"} competitions yet. Create one on the Competitions page.</div>`}</div>`;
-  const body=`<div class="card" style="margin-top:12px"><div class="pp-l">${g?"Participants (team is chosen automatically)":"Participants (class and team are chosen automatically)"}</div><div class="rg-list">${RG.rows.map((_,i)=>rgRowHtml(i)).join("")}</div><div class="rg-acts"><button type="button" class="btn s" onclick="rgAdd()">${ico("plus",16)} Add another participant</button><button type="button" class="btn" onclick="rgSave()">Register</button></div></div>`;
+  const body=`<div class="card" style="margin-top:12px"><div class="pp-l">${RG.sub==="team"?"Teams (choose from the added team names)":g?"Participants (team is chosen automatically)":"Participants (class and team are chosen automatically)"}</div><div class="rg-list">${RG.rows.map((_,i)=>rgRowHtml(i)).join("")}</div><div class="rg-acts"><button type="button" class="btn s" onclick="rgAdd()">${ico("plus",16)} ${RG.sub==="team"?"Add another team":"Add another participant"}</button><button type="button" class="btn" onclick="rgSave()">Register</button></div></div>`;
   const dl=g?"":`<datalist id="rg-dl">${S.parts.map(p=>`<option value="${esc(p.n)}"></option>`).join("")}</datalist>`;
   return `<section class="ash-page" data-p="reg"${ASEC==="reg"?"":" hidden"}><h2>Registration</h2><div class="mu ash-sub">Register participants for competitions</div>${tabs}${comp}${body}${dl}</section>`;
 }
@@ -489,6 +497,7 @@ function rgSave(){
     const key=n.toLowerCase();
     if(seen.has(key)){errs.push("“"+n+"” is listed twice");return}
     seen.add(key);
+    if(RG.sub==="team"){const t=teamNames().find(x=>String(x.n).toLowerCase()===key);if(!t)errs.push("“"+n+"” is not in the added teams");else items.push({n:t.n,h:t.h||""});return}
     const p=rgFindP(n);
     if(g){const h=p?p.h:RG.teams[i];if(!h)errs.push("Select a team for “"+n+"”");else items.push({n:p?p.n:n,h})}
     else{if(!p)errs.push("“"+n+"” is not in Participants yet");else items.push({p})}
