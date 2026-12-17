@@ -449,10 +449,16 @@ function rgInfoHtml(p,name){
   if(p)return `<span class="pp-chp">${esc(kd(p.k)||"—")}</span><span class="pp-chp">${esc(p.h||"—")}</span>`;
   return String(name||"").trim()?`<span class="mu" style="font-size:13px">Not in Participants</span>`:`<span class="mu" style="font-size:13px">Class &amp; team fill in automatically</span>`;
 }
-function teamNames(){const seen=new Set(),out=[];(S.tparts||[]).forEach(x=>{const k=String(x.n).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});return out}
+function teamNames(){
+  // Teams added in "Teams & Points" come first (the team name is the house); then any names from the Team list
+  const seen=new Set(),out=[];
+  (S.houses||[]).forEach(h=>{const k=String(h.n).toLowerCase();if(h.n&&!seen.has(k)){seen.add(k);out.push({n:h.n,h:h.n})}});
+  (S.tparts||[]).forEach(x=>{const k=String(x.n).toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});
+  return out;
+}
 function rgTeamRow(i){
   const v=RG.rows[i]||"";
-  const opts=teamNames().map(x=>`<option value="${esc(x.n)}"${x.n===v?" selected":""}>${esc(x.n)}${x.h?" • "+esc(x.h):""}</option>`).join("");
+  const opts=teamNames().map(x=>`<option value="${esc(x.n)}"${x.n===v?" selected":""}>${esc(x.n)}${x.h&&x.h!==x.n?" • "+esc(x.h):""}</option>`).join("");
   return `<div class="rg-row" data-rg="${i}"><select class="rg-name" aria-label="Team name" onchange="rgName(${i},this.value)"><option value="">Select team name</option>${opts}</select><button type="button" class="btn d rg-rm" onclick="rgDel(${i})" aria-label="Remove row">×</button></div>`;
 }
 function rgRowHtml(i){
