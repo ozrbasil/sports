@@ -19,6 +19,12 @@ nav b{font-size:20px;letter-spacing:2px;color:var(--ink);margin-right:auto}
 nav a{padding:6px 14px;border-radius:20px;font-size:14px;font-weight:600;color:var(--ink);transition:background .25s,color .25s}
 nav a:hover{background:rgba(255,154,0,.55);color:var(--ink)}
 nav a.on,nav a.on:hover{background:var(--ac);color:#ffffff}
+/* Festival name in the top menu: logo with spinning ball */
+.nav-logo{position:relative;display:inline-block;height:34px;aspect-ratio:4041/904;flex:none;vertical-align:middle}
+.nav-logo img{position:absolute;display:block;max-width:none;margin:0}
+.nav-logo .t-l{left:0;top:0;width:46.18%;height:100%}
+.nav-logo .t-b{left:45.48%;top:5.97%;width:19.67%;height:88.05%;transform-origin:50% 50%;animation:ballSpin 6s linear infinite}
+.nav-logo .t-r{left:66.51%;top:1.44%;width:33.48%;height:97.01%}
 main{max-width:1000px;margin:auto;padding:20px}
 
 /* ---------- Home hero: Victoria poster, desktop + mobile backgrounds fitted to screen ---------- */
@@ -165,6 +171,7 @@ main{overflow-x:clip}
   nav a:has(img) b{display:none!important}
   nav a img{max-width:56px;object-fit:contain;margin-right:4px!important}
   nav b{font-size:14px}
+  .nav-logo{height:26px}
   .meta{margin:12px 0}
 }
 @media (max-width:560px){
