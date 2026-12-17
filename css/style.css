@@ -59,10 +59,10 @@ main:has(> .hero){max-width:none;padding:0}
   .hero .stage{display:none}
   .hv-logos{position:absolute;left:0;right:0;top:11.7%;bottom:auto;height:auto;display:flex;justify-content:center;align-items:center;gap:12px}
   .hv-logos img:first-child,.hv-logos img:last-child{position:static;left:auto;top:auto;width:auto;height:5.2cqh}
-  .hv-org{left:0;width:100%;top:18.2%;font-size:clamp(13px,3.6vw,15px);line-height:1.22}
+  .hv-org{left:0;width:100%;top:18.2%;font-size:15px;line-height:20px;margin:0}
   .hv-org .o-d{display:none}
   .hv-org .o-m{display:block}
-  .hv-college{left:0;width:100%;top:21.9%;font-size:clamp(11.5px,3.1vw,13px)}
+  .hv-college{left:0;width:100%;top:calc(18.2cqh + 44px);font-size:13px;line-height:18px;margin:0}
   .hero .hv-title{left:11.1%;width:78%;top:calc(31cqh - 8.73cqw)}
   .hv-sub{left:0;width:100%;top:37.2%;font-size:clamp(20px,5.9vw,26px);line-height:1.05;white-space:normal}
   .hv-desc{display:none}
