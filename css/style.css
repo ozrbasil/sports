@@ -172,7 +172,7 @@ main{overflow-x:clip}
   nav a:has(img) b{display:none!important}
   nav a img{max-width:56px;object-fit:contain;margin-right:4px!important}
   nav b{font-size:14px}
-  .nav-logo{height:30px}
+  .nav-logo{height:22px}
   .meta{margin:12px 0}
 }
 @media (max-width:560px){
