@@ -45,7 +45,7 @@ main:has(> .hero) > .hero ~ *{margin-left:20px!important;margin-right:20px!impor
 .hv-logos img:last-child{left:67.9%;top:14.4%;width:8.7%;height:auto}
 .hv-org{left:-3.5%;width:70%;top:16.2%;text-align:center;font-size:24px;line-height:28px;white-space:nowrap;font-weight:800;color:#231f20}
 .hv-org .o-m{display:none}
-.hv-college{left:-3.5%;width:70%;top:calc(16.2cqh + 40px);text-align:center;font-size:22px;line-height:26px;white-space:nowrap;font-weight:600;color:#231f20}
+.hv-college{left:-3.5%;width:70%;top:calc(16.2cqh + 37px);text-align:center;font-size:22px;line-height:26px;white-space:nowrap;font-weight:600;color:#231f20}
 .hero .hv-title{position:absolute;left:5.8%;width:51.2%;top:calc(38.9cqh - 5.73cqw);aspect-ratio:4041/904;height:auto;margin:0;padding:0;
   font-size:0;line-height:0;color:transparent;background:none;filter:none;display:block;z-index:3}
 .hv-title img{position:absolute;display:block;max-width:none}
