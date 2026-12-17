@@ -21,6 +21,7 @@ nav a:hover{background:rgba(255,154,0,.55);color:var(--ink)}
 nav a.on,nav a.on:hover{background:var(--ac);color:#ffffff}
 /* Festival name in the top menu: logo with spinning ball */
 .hb{display:flex;align-items:center;line-height:1}
+body nav .nav-dots .nav-ball-img{display:block;width:40px!important;height:auto!important;max-width:none!important;pointer-events:none}
 .nav-logo{position:relative;display:block;height:34px;aspect-ratio:4041/904;flex:none}
 .nav-logo img{position:absolute;display:block;max-width:none;margin:0}
 .nav-logo .t-l{left:0;top:0;width:46.18%;height:100%}
