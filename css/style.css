@@ -1,12 +1,12 @@
 /* =====================================================================
    FINE ARTS 2026 – Kerala festival theme
    Palette (only these colours):
-   red #e33126 | white #FFFFFF | charcoal #333333 | green #8ec33f | amber #f89e1f
+   red #93008D | white #FFFFFF | charcoal #333333 | green #29D044 | amber #FF9A00
    Font: Sora (unchanged). Admin panel = black theme (body.adm).
    ===================================================================== */
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#FFFFFF;--card:#FFFFFF;--tx:#333333;--mu:rgba(51,51,51,.68);
---ac:#e33126;--ac2:#8ec33f;--am:#f89e1f;--cr:#FFFFFF;--bd:#333333;--ink:#333333;--title-1:#f89e1f;--title-2:#e33126;color-scheme:only light}
+--ac:#93008D;--ac2:#29D044;--am:#FF9A00;--bl:#005AC8;--cr:#FFFFFF;--bd:#333333;--ink:#333333;--title-1:#FF9A00;--title-2:#93008D;color-scheme:only light}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background-color:var(--bg);background-image:radial-gradient(rgba(51,51,51,.10) 1.2px,transparent 1.5px);background-size:22px 22px;color:var(--tx);font:16px/1.5 "Sora",system-ui,-apple-system,Segoe UI,sans-serif}button{font-family:inherit}
 a{color:inherit;text-decoration:none}
@@ -17,7 +17,7 @@ nav::-webkit-scrollbar{display:none}
 nav>*{flex:none;white-space:nowrap}
 nav b{font-size:20px;letter-spacing:2px;color:var(--ink);margin-right:auto}
 nav a{padding:6px 14px;border-radius:20px;font-size:14px;font-weight:600;color:var(--ink);transition:background .25s,color .25s}
-nav a:hover{background:rgba(248,158,31,.55);color:var(--ink)}
+nav a:hover{background:rgba(255,154,0,.55);color:var(--ink)}
 nav a.on,nav a.on:hover{background:var(--ac);color:#ffffff}
 main{max-width:1000px;margin:auto;padding:20px}
 
@@ -49,7 +49,7 @@ main:has(> .hero){max-width:none;padding:0}
 .hv-desc{left:8.9%;width:40%;top:68.4%;display:block;font-size:1.42cqh;line-height:1.55;font-weight:500;color:#231f20;text-align:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-shadow:none!important}
 .hero .btn.hv-btn{position:absolute;left:16.3%;top:81.6%;width:22.1%;height:8.3%;margin:0;padding:0;display:flex;align-items:center;justify-content:center;
   background:#930091;color:#fff;border:0;border-radius:999px;box-shadow:none;font-size:4cqh;font-weight:800;line-height:1;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;pointer-events:auto;transform:none}
-.hero .btn.hv-btn:hover{transform:none;background:#7d0079;box-shadow:none}
+.hero .btn.hv-btn:hover{transform:none;background:#7A0072;box-shadow:none}
 .hero .btn.hv-btn:active{transform:scale(.98);box-shadow:none}
 .hv-org .o-d{display:block}
 
@@ -90,7 +90,7 @@ main:has(> .hero){max-width:none;padding:0}
 
 /* ---------- Headings, cards ---------- */
 h2{margin:40px 0 14px;font-weight:800}
-h2::after{content:"";display:block;height:8px;width:96px;margin-top:8px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--ac) 0 12px,var(--am) 12px 24px,var(--ac2) 24px 36px);transition:width .8s cubic-bezier(.2,.8,.2,1) .2s}
+h2::after{content:"";display:block;height:8px;width:96px;margin-top:8px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--ac) 0 12px,var(--bl) 12px 24px,var(--am) 24px 36px,var(--ac2) 36px 48px);transition:width .8s cubic-bezier(.2,.8,.2,1) .2s}
 h2.rv:not(.in)::after{width:0}
 .card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:5px 5px 0 var(--bd)}
 .house{display:flex;align-items:center;gap:14px}.house .r{font-size:26px;font-weight:800;color:var(--ac);width:34px}.house .n{flex:1;font-weight:600}.house .p{font-weight:800}
@@ -112,7 +112,7 @@ footer{background:transparent;color:#000;text-align:center;font-size:13px;paddin
 
 /* ---------- Results ---------- */
 .rc{background:var(--card);border:2px solid var(--bd);border-radius:20px;margin-bottom:18px;overflow:hidden;box-shadow:6px 6px 0 var(--bd)}
-.rh{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;border-bottom:2px solid var(--bd);transition:background .25s}.rh:hover{background:rgba(248,158,31,.45)}
+.rh{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;border-bottom:2px solid var(--bd);transition:background .25s}.rh:hover{background:rgba(255,154,0,.45)}
 .no{width:44px;height:44px;border-radius:12px;background:var(--ac);color:var(--cr);border:2px solid var(--bd);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .zt{font-size:11px;font-weight:700;background:var(--am);color:var(--ink);border:2px solid var(--bd);padding:2px 8px;border-radius:6px;letter-spacing:1px}
 .pb{margin-left:auto;font-size:12px;font-weight:700;color:var(--cr);background:var(--ac2);border:2px solid var(--bd);padding:4px 12px;border-radius:20px;white-space:nowrap}
@@ -213,13 +213,13 @@ body.adm footer{background:#000;border-top:1px solid #333}
 .sch-tab{display:inline-block;background:var(--cr);color:var(--ink);border:2px solid var(--bd);padding:10px 22px;border-radius:26px;font-family:inherit;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;box-shadow:3px 3px 0 var(--bd);transition:transform .18s,box-shadow .18s,background .2s,color .2s}
 .sch-tab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--bd)}
 .sch-tab:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--bd)}
-.sch-tab.act{background:#e33126;color:#fff}
+.sch-tab.act{background:#93008D;color:#fff}
 .on-wrap{margin-bottom:22px}
 .on-date{font-size:20px;font-weight:800;color:var(--ink);margin:0 0 12px 2px;letter-spacing:.5px}
 .on-card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:22px 26px 14px;box-shadow:6px 6px 0 var(--bd);margin-bottom:14px}
 .on-stage{padding:0 0 14px}
 .on-sep{border-top:1px dashed rgba(51,51,51,.45);margin-top:6px;padding-top:18px}
-.on-stage-h{font-size:22px;font-weight:800;text-transform:uppercase;color:#e33126;margin:0 0 12px;letter-spacing:.3px}
+.on-stage-h{font-size:22px;font-weight:800;text-transform:uppercase;color:#93008D;margin:0 0 12px;letter-spacing:.3px}
 .on-row{display:flex;align-items:baseline;padding:2px 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;line-height:1.9;color:var(--ink)}
 .on-name{flex:0 0 200px;min-width:0;padding-right:12px;word-break:break-word}
 .on-time{white-space:nowrap}
