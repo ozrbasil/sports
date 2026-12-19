@@ -333,3 +333,7 @@ body.adm .btn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);bac
 
 /* heading colour stripe removed everywhere (public pages and admin) */
 h2::after,h2.rv:not(.in)::after,body.adm h2::after{display:none}
+
+/* buttons: rounded-rectangle shape (no slant), same as the reference */
+.btn,.btn.s,.btn.d,body.adm .btn,.sch-tab{clip-path:none;border-radius:14px}
+.hero .btn.hv-btn{border-radius:999px}
