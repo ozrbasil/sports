@@ -55,7 +55,7 @@ function houseList(){
   podSig=sig;
   if(anim)setTimeout(podCount,0);
   // podium order: 2nd, 1st, 3rd, 4th (rank index 1,0,2,3)
-  const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-pts"><span class="pod-val" data-v="${top[i].p}">${anim?0:top[i].p}</span><span class="pod-unit">Points</span></div><div class="pod-body"><span class="pod-name">${esc(top[i].n)}</span></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
+  const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-wrap"><div class="pb"><div class="f-top"></div><div class="f-right"></div><div class="f-front"><div class="pod-pts"><span class="pod-val" data-v="${top[i].p}">${anim?0:top[i].p}</span><span class="pod-unit">Points</span></div><div class="pod-name">${esc(top[i].n)}</div></div></div></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
   const list=rest.map((h,j)=>`<div class="card"><div class="house"><div class="r">${j+5}</div><div class="n">${esc(h.n)}</div><div class="p">${h.p} PTS</div></div><div class="bar"><i style="width:${h.p/m*100}%"></i></div></div>`).join("");
   return `<div class="pod${anim?" pod-anim":""}">${cols}</div>${list}`;
 }
