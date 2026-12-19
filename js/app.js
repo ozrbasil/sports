@@ -37,14 +37,27 @@ function navDots(e){e.stopPropagation();NAVO=!NAVO;syncNavm()}
 function navClose(){NAVO=false;syncNavm()}
 function syncNavm(){injectNavCss();let p=document.getElementById("navm");if(!p){p=document.createElement("div");p.id="navm";document.body.appendChild(p)}const cur=(location.hash.slice(1)||"home").split("?")[0];p.innerHTML=[["result","Results"],["gallery","Gallery"],["schedule","Schedule"]].map(([h,t])=>`<a href="#${h}" class="${cur===h?"on":""}" onclick="navClose()">${t}</a>`).join("");const nav=document.getElementById("nav");if(nav){const r=nav.getBoundingClientRect();p.style.top=(r.bottom+6)+"px"}p.classList.toggle("open",NAVO);const b=document.querySelector(".nav-dots");if(b)b.setAttribute("aria-expanded",String(NAVO))}
 document.addEventListener("click",e=>{if(NAVO&&!e.target.closest("#navm,.nav-dots"))navClose()});
+let podSig="";
+function podCount(){
+  document.querySelectorAll(".pod.pod-anim .pod-val").forEach(el=>{
+    const v=+el.dataset.v,t0=performance.now(),D=1400;
+    const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(v*k);if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  });
+}
 function houseList(){
   const s=standings().filter(x=>x.p>=1);
   if(!s.length)return '<div class="card mu">No team points yet.</div>';
   const top=s.slice(0,4), rest=s.slice(4), m=Math.max(1,...s.map(x=>x.p));
+  // play the podium animation only when the standings actually change
+  const sig=JSON.stringify(s.map(x=>[x.n,x.p]));
+  const anim=sig!==podSig;
+  podSig=sig;
+  if(anim)setTimeout(podCount,0);
   // podium order: 2nd, 1st, 3rd, 4th (rank index 1,0,2,3)
-  const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-pts">${top[i].p}<span>Points</span></div><div class="pod-body"><span class="pod-name">#${esc(top[i].n)}</span></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
+  const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-pts"><span class="pod-val" data-v="${top[i].p}">${anim?0:top[i].p}</span><span class="pod-unit">Points</span></div><div class="pod-body"><span class="pod-name">${esc(top[i].n)}</span></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
   const list=rest.map((h,j)=>`<div class="card"><div class="house"><div class="r">${j+5}</div><div class="n">${esc(h.n)}</div><div class="p">${h.p} PTS</div></div><div class="bar"><i style="width:${h.p/m*100}%"></i></div></div>`).join("");
-  return `<div class="pod">${cols}</div>${list}`;
+  return `<div class="pod${anim?" pod-anim":""}">${cols}</div>${list}`;
 }
 function tick(){const e=$("#cd");if(!e)return clearInterval(tmr);let d=Math.max(0,new Date(S.date)-Date.now())/1000|0;const v=[d/86400|0,d%86400/3600|0,d%3600/60|0,d%60];e.innerHTML=["Days","Hours","Mins","Secs"].map((l,i)=>`<div><b>${String(v[i]).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}
 /* ===== Countdown (home page, between "VIEW RESULTS" and "Who's Leading?") ===== */
