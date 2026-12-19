@@ -37,60 +37,6 @@ function navDots(e){e.stopPropagation();NAVO=!NAVO;syncNavm()}
 function navClose(){NAVO=false;syncNavm()}
 function syncNavm(){injectNavCss();let p=document.getElementById("navm");if(!p){p=document.createElement("div");p.id="navm";document.body.appendChild(p)}const cur=(location.hash.slice(1)||"home").split("?")[0];p.innerHTML=[["result","Results"],["gallery","Gallery"],["schedule","Schedule"]].map(([h,t])=>`<a href="#${h}" class="${cur===h?"on":""}" onclick="navClose()">${t}</a>`).join("");const nav=document.getElementById("nav");if(nav){const r=nav.getBoundingClientRect();p.style.top=(r.bottom+6)+"px"}p.classList.toggle("open",NAVO);const b=document.querySelector(".nav-dots");if(b)b.setAttribute("aria-expanded",String(NAVO))}
 document.addEventListener("click",e=>{if(NAVO&&!e.target.closest("#navm,.nav-dots"))navClose()});
-// ----- podium touch control: 1 finger rotates, 2 fingers move, double-tap resets -----
-const POD={rx:0,ry:0,tx:0,ty:0};
-const podPtrs=new Map();
-let podCent=null, podTapAt=0;
-const podClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function podStageOf(e){return e.target&&e.target.closest?e.target.closest(".pod-stage"):null}
-function podPaint(el){
-  el.style.setProperty("--rx",POD.rx+"deg");
-  el.style.setProperty("--ry",POD.ry+"deg");
-  el.style.setProperty("--tx",POD.tx+"px");
-  el.style.setProperty("--ty",POD.ty+"px");
-}
-function podCentroid(){
-  let x=0,y=0;podPtrs.forEach(p=>{x+=p.x;y+=p.y});
-  const n=podPtrs.size||1;return {x:x/n,y:y/n};
-}
-document.addEventListener("pointerdown",e=>{
-  const st=podStageOf(e);if(!st)return;
-  try{st.setPointerCapture(e.pointerId)}catch(err){}
-  podPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  podCent=podCentroid();
-  if(podPtrs.size===1){
-    const now=Date.now();
-    if(now-podTapAt<320){POD.rx=0;POD.ry=0;POD.tx=0;POD.ty=0;podPaint(st)}
-    podTapAt=now;
-  }
-});
-document.addEventListener("pointermove",e=>{
-  const st=podStageOf(e);
-  if(!st||!podPtrs.has(e.pointerId))return;
-  const prev=podPtrs.get(e.pointerId);
-  podPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(podPtrs.size===1){
-    // one finger: turn the podium left/right and tilt it up/down
-    POD.ry=podClamp(POD.ry+(e.clientX-prev.x)*0.45,-180,180);
-    POD.rx=podClamp(POD.rx-(e.clientY-prev.y)*0.35,-60,60);
-  }else{
-    // two fingers: move the podium
-    const c=podCentroid();
-    if(podCent){
-      POD.tx=podClamp(POD.tx+(c.x-podCent.x),-220,220);
-      POD.ty=podClamp(POD.ty+(c.y-podCent.y),-120,120);
-    }
-    podCent=c;
-  }
-  podPaint(st);
-});
-function podEnd(e){
-  if(!podPtrs.has(e.pointerId))return;
-  podPtrs.delete(e.pointerId);
-  podCent=podPtrs.size?podCentroid():null;
-}
-document.addEventListener("pointerup",podEnd);
-document.addEventListener("pointercancel",podEnd);
 let podSig="";
 function podCount(){
   document.querySelectorAll(".pod.pod-anim .pod-val").forEach(el=>{
@@ -111,7 +57,7 @@ function houseList(){
   // podium order: 2nd, 1st, 3rd, 4th (rank index 1,0,2,3)
   const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-wrap"><div class="pod-box"><div class="f-top"></div><div class="f-right"></div><div class="f-front"><div class="pod-pts"><span class="pod-val" data-v="${top[i].p}">${anim?0:top[i].p}</span><span class="pod-unit">Points</span></div><div class="pod-name">${esc(top[i].n)}</div></div></div></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
   const list=rest.map((h,j)=>`<div class="card"><div class="house"><div class="r">${j+5}</div><div class="n">${esc(h.n)}</div><div class="p">${h.p} PTS</div></div><div class="bar"><i style="width:${h.p/m*100}%"></i></div></div>`).join("");
-  return `<div class="pod-stage" style="--rx:${POD.rx}deg;--ry:${POD.ry}deg;--tx:${POD.tx}px;--ty:${POD.ty}px"><div class="pod${anim?" pod-anim":""}">${cols}</div></div>${list}`;
+  return `<div class="pod${anim?" pod-anim":""}">${cols}</div>${list}`;
 }
 function tick(){const e=$("#cd");if(!e)return clearInterval(tmr);let d=Math.max(0,new Date(S.date)-Date.now())/1000|0;const v=[d/86400|0,d%86400/3600|0,d%3600/60|0,d%60];e.innerHTML=["Days","Hours","Mins","Secs"].map((l,i)=>`<div><b>${String(v[i]).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}
 /* ===== Countdown (home page, between "VIEW RESULTS" and "Who's Leading?") ===== */
@@ -257,6 +203,7 @@ function bump(b,d){const i=b.parentElement.querySelector("input");i.value=(+i.va
 function markCard(){return `<div class="card"><b>Mark format</b> <span class="mu">(custom marks per position, comma separated)</span><br><br><input value="${S.pts.join(",")}" data-a="pm" placeholder="e.g. 10,7,5,3,1"><div class="mu" style="font-size:12px;margin:6px 0 10px">Position 1 gets the first number, position 2 the second, and so on. Positions beyond the list get 0. A single competition can use its own marks in "Competitions & results".</div></div>`}
 const setS=(k,v)=>{S.set[k]=v;save();nav("admin")};
 function settCard(){const f=[["name","Festival name (menu, posters, page title)"],["hero","Home title"],["tag","Tagline"],["venue","Venue"],["footer","Footer text"],["drive","Google Drive link for the \"More Photos\" button (https://… leave empty to hide the button)"]];return `<div class="card"><b>Site settings</b><br><br>${f.map(([k,l])=>`<label class="mu" style="font-size:13px">${l}</label><input value="${esc(S.set[k])}" data-a="sset" data-i="${k}" style="margin:4px 0 10px">`).join("")}<label class="mu" style="font-size:13px">Logo (PNG, shown at the top of the site)</label><div style="margin:6px 0 12px">${S.set.logo?`<img src="${S.set.logo}" alt="Logo" style="height:70px;display:block;margin-bottom:8px">`:""}<input type="file" accept="image/png" onchange="upLogo(this.files[0])">${S.set.logo?`<button class="btn d" style="padding:3px 12px;margin-top:6px" onclick="S.set.logo='';save();loadLogo();render()">Remove logo</button>`:""}</div><label class="mu" style="font-size:13px">Home title image (PNG, replaces the text title, gradient is kept)</label><div style="margin:6px 0 12px">${S.set.titleImg?`<img src="${S.set.titleImg}" alt="Title" style="height:60px;display:block;margin-bottom:8px;background:#444">`:""}<input type="file" accept="image/png" onchange="upTitle(this.files[0])">${S.set.titleImg?`<button class="btn d" style="padding:3px 12px;margin-top:6px" onclick="S.set.titleImg='';save();render()">Remove title image</button>`:""}</div><label class="mu" style="font-size:13px">Description</label><textarea rows="3" data-a="sset" data-i="desc" style="margin:4px 0 10px">${esc(S.set.desc)}</textarea><label class="mu" style="font-size:13px">About page text (leave a blank line between paragraphs; empty = default text)</label><textarea rows="8" data-a="sset" data-i="about" style="margin:4px 0 10px">${esc(S.set.about!=null?S.set.about:ABOUT_DEF)}</textarea><button class="btn s" onclick="S.set={...DEF};save();render()">Restore defaults</button></div>`}
+const MEDAL=[1,2,3].map(n=>{const im=new Image();im.src="assets/art/sports/medal-"+n+".png";return im});
 function poster(c,t){
 const bi=BGI[t-1],B=TPL[t-1],T=bi?{...B,ac:t===3?"#FF9A00":B.ac,tx:"#FFFFFF"}:B,
 cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
@@ -291,8 +238,14 @@ pt=Math.min(100.5,nr>1?(1120-b0)/(nr-1):100.5),s=Math.min(1,pt/100.5);
 rs.forEach((r,i)=>{
   const by=b0+i*pt;
   x.fillStyle=RT;
-  if(c.type==="Team"){fo(700,36*s);x.fillText(ordTxt(r.pos)+" - "+r.name.toUpperCase(),L,by,808);return}
-  fo(700,28*s);x.fillText(["1st","2nd","3rd"][r.pos-1]||r.pos+"th",L,by+10*s);
+  const md=MEDAL[r.pos-1],mz=44*s,my=by-mz*0.8,hasMedal=r.pos<=3&&md&&md.complete&&md.naturalWidth>0;
+  if(c.type==="Team"){
+    fo(700,36*s);
+    if(hasMedal){x.drawImage(md,L,my,mz,mz);x.fillText(r.name.toUpperCase(),L+mz+16*s,by,808-mz-16*s);return}
+    x.fillText(ordTxt(r.pos)+" - "+r.name.toUpperCase(),L,by,808);return;
+  }
+  if(hasMedal){x.drawImage(md,L,my,mz,mz)}
+  else{fo(700,28*s);x.fillText(["1st","2nd","3rd"][r.pos-1]||r.pos+"th",L,by+10*s)}
   fo(700,36*s);x.fillText(r.name,224,by,740);
   fo(300,24*s);x.fillText([kd(resK(r)),r.h].filter(Boolean).join(" • "),224,by+30*s,740);
 });
@@ -331,11 +284,12 @@ function pcv(id){const c=S.comps.find(x=>x.id===id);return[c,poster(c,curT(c))]}
 function dl(id){const[c,cv]=pcv(id),u=cv.toDataURL("image/png"),a=document.createElement("a");a.href=u;a.download=c.name+"-result.png";try{a.click()}catch(e){}showImg(u);toast("Press and hold (or right-click) the poster to save")}
 function sh(id){const[c,cv]=pcv(id);cv.toBlob(async b=>{const f=new File([b],c.name+".png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:c.name+" Result"});else if(navigator.share)await navigator.share({title:c.name+" Result",url:location.href});else{navigator.clipboard.writeText(location.href);alert("Link copied")}}catch(e){}})}
 function ordTxt(p){return ["1st","2nd","3rd"][p-1]||p+"th"}
+function medalHtml(p){return `<img class="medal" src="assets/art/sports/medal-${p}.png" alt="${ordTxt(p)} place">`}
 function tblInner(c,rs,hk){
   if(c.type==="Team"){
-    return `<table class="rt"><tr><th>TEAM RESULT</th>${admin?"<th>MARK</th>":""}</tr>${rs.map(r=>`<tr><td><b>${esc(ordTxt(r.pos))} - ${esc(r.name.toUpperCase())}</b></td>${admin?`<td>${(c.pts||S.pts)[r.pos-1]||0}</td>`:""}</tr>`).join("")}</table>`;
+    return `<table class="rt"><tr><th>TEAM RESULT</th>${admin?"<th>MARK</th>":""}</tr>${rs.map(r=>`<tr><td>${r.pos<=3?medalHtml(r.pos)+` <b>${esc(r.name.toUpperCase())}</b>`:`<b>${esc(ordTxt(r.pos))} - ${esc(r.name.toUpperCase())}</b>`}</td>${admin?`<td>${(c.pts||S.pts)[r.pos-1]||0}</td>`:""}</tr>`).join("")}</table>`;
   }
-  return `<table class="rt"><tr><th>RANK</th><th>PARTICIPANT</th>${hk?"<th>CLASS</th>":""}<th>TEAM</th>${admin?"<th>MARK</th>":""}</tr>${rs.map(r=>`<tr><td><span class="rk" style="background:${["#FF9A00","#FFFFFF","#29D044"][r.pos-1]||"var(--bd)"};${r.pos>2?"color:#FFFFFF":""}">${r.pos}</span></td><td><b>${esc(r.name.toUpperCase())}</b></td>${hk?`<td>${esc(kd(resK(r)))}</td>`:""}<td>${esc(r.h)}</td>${admin?`<td>${(c.pts||S.pts)[r.pos-1]||0}</td>`:""}</tr>`).join("")}</table>`;
+  return `<table class="rt"><tr><th>RANK</th><th>PARTICIPANT</th>${hk?"<th>CLASS</th>":""}<th>TEAM</th>${admin?"<th>MARK</th>":""}</tr>${rs.map(r=>`<tr><td>${r.pos<=3?medalHtml(r.pos):`<span class="rk" style="background:${["#FF9A00","#FFFFFF","#29D044"][r.pos-1]||"var(--bd)"};${r.pos>2?"color:#FFFFFF":""}">${r.pos}</span>`}</td><td><b>${esc(r.name.toUpperCase())}</b></td>${hk?`<td>${esc(kd(resK(r)))}</td>`:""}<td>${esc(r.h)}</td>${admin?`<td>${(c.pts||S.pts)[r.pos-1]||0}</td>`:""}</tr>`).join("")}</table>`;
 }
 function rlist(cs,q){q=q.toLowerCase();const o=cs.filter(c=>(c.res.length||c.poster)&&(!q||c.name.toLowerCase().includes(q)||c.res.some(r=>r.name.toLowerCase().includes(q))));return o.sort((a,b)=>pk(a)-pk(b)).map(c=>{const n=pubList().indexOf(c)+1,t=curT(c),rs=c.res.slice().sort((a,b)=>a.pos-b.pos),on=[1,2,3].filter(i=>S.tplOn[i-1]),hk=rs.some(r=>resK(r));
 return `<div class="rc"><div class="rh" onclick="tg(${c.id})"><div class="no">#${String(n).padStart(2,"0")}</div><div><span class="mu" style="font-size:12px">→ ${c.type||"Individual"}</span><div style="font-size:20px;font-weight:800">${esc(c.name)}</div></div><span class="pb">→ Published</span><span class="mu">${COL[c.id]?"▾":"✓"}</span></div>${COL[c.id]?"":`<div class="tbl" style="padding:8px 20px">${tblInner(c,rs,hk)}${c.poster?`<img src="${c.poster}" alt="Result poster" style="width:100%;border-radius:10px;margin-top:10px;cursor:pointer" onclick="showImg(this.src)">`:""}${PV[c.id]?`<img src="${poster(c,t).toDataURL("image/jpeg",.8)}" alt="Poster preview" style="width:100%;max-width:420px;display:block;margin:12px auto;border-radius:10px">`:""}</div><div class="rf"><span class="mu" style="font-size:13px">✔ Official Verified Result</span><div class="tabs">${on.map(i=>`<button class="${i===t?"on":""}" onclick="tp(${c.id},${i})">Poster ${i}</button>`).join("")}</div><button class="btn s" style="color:var(--ac);border-color:var(--ac)" onclick="dl(${c.id})">↓ DOWNLOAD</button><button class="btn s" onclick="sh(${c.id})">SHARE</button></div>`}</div>`}).join("")||'<div class="card mu">No published results found.</div>'}
