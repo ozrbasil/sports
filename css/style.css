@@ -91,17 +91,26 @@ main:has(> .hero) > .hero ~ *{margin-left:20px!important;margin-right:20px!impor
 /* PNG home title: PNG shape is used as a mask so the animated gradient still shows */
 .hero h1.himg{width:min(92%,760px);margin:12px auto;font-size:0;color:transparent;background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%),linear-gradient(100deg,var(--title-1) 0%,var(--title-2) 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;-webkit-mask:var(--timg) center/contain no-repeat;mask:var(--timg) center/contain no-repeat;-webkit-background-clip:border-box;background-clip:border-box;filter:none}
 
-/* ---------- Team points podium (theme colours per position) ---------- */
-.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;max-width:760px;margin:18px auto 24px;padding:0 4px}
-.pod-col{--c:#93008D;--h:230px;flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center}
+/* ---------- Team points podium (3D blocks, theme colours per position) ---------- */
+.pod{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;max-width:760px;margin:18px auto 30px;padding:0 4px}
+.pod::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-16px;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 70%);z-index:0;pointer-events:none}
+.pod-col{--c:#93008D;--h:230px;position:relative;z-index:1;flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center}
 .pod-col.p2{--c:#005AC8;--h:190px}
 .pod-col.p3{--c:#FF9A00;--h:160px}
 .pod-col.p4{--c:#29D044;--h:130px}
-.pod-pts{width:100%;background:var(--c);color:#FFFFFF;text-align:center;font-weight:900;font-size:clamp(14px,3.6vw,24px);line-height:1.1;padding:8px 4px 10px;text-shadow:0 1px 2px rgba(0,0,0,.25);border-radius:6px 6px 0 0}
-.pod-pts span{font-size:.62em;font-weight:700;margin-left:4px}
-.pod-body{width:100%;height:var(--h);background:var(--c);display:flex;align-items:center;justify-content:center;border-radius:0 0 4px 4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
-.pod-name{writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-weight:800;font-size:clamp(12px,2.6vw,18px);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* top face: lighter trapezoid, like the top of a 3D block */
+.pod-pts{position:relative;width:calc(100% + 8px);background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.12) 100%),var(--c);color:#FFFFFF;text-align:center;font-weight:900;font-size:clamp(14px,3.6vw,24px);line-height:1.1;padding:10px 6px 12px;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.pod-unit{font-size:.6em;font-weight:700;margin-left:4px}
+/* front face with light/shade, and a darker side face on the right */
+.pod-body{position:relative;width:100%;height:var(--h);background:linear-gradient(90deg,rgba(255,255,255,.2) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.2) 100%),var(--c);display:flex;align-items:center;justify-content:center;border-radius:0 0 3px 3px}
+.pod-body::after{content:"";position:absolute;top:0;bottom:0;right:-12px;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.18));transform:skewY(-6deg);transform-origin:top right;border-radius:0 0 3px 0}
+.pod-name{writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-weight:800;font-size:clamp(12px,2.6vw,18px);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .pod-num{margin-top:6px;font-weight:900;font-size:clamp(18px,4vw,28px);color:#333333}
+/* animation: points count up from 0; each block fills from top to bottom */
+.pod-anim .pod-body{animation:podFill 1.4s ease-out both}
+.pod-anim .pod-pts{animation:podFade .6s ease-out both}
+@keyframes podFill{from{clip-path:inset(0 -14px 100% 0)}to{clip-path:inset(0 -14px 0 0)}}
+@keyframes podFade{from{opacity:0}to{opacity:1}}
 @media (max-width:420px){.pod{gap:4px}.pod-col{max-width:none}}
 
 /* ---------- Buttons ---------- */
