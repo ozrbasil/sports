@@ -330,3 +330,6 @@ body.adm .btn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);bac
 .card:has(#fp)::before{opacity:0}
 .card:has(#fp) .btn{background:#29D044;color:#FFFFFF;box-shadow:none}
 .card:has(#fp) .btn:hover{background:#FF9A00;color:#333333}
+
+/* heading colour stripe removed everywhere (public pages and admin) */
+h2::after,h2.rv:not(.in)::after,body.adm h2::after{display:none}
