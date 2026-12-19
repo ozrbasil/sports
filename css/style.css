@@ -94,11 +94,11 @@ main:has(> .hero) > .hero ~ *{margin-left:20px!important;margin-right:20px!impor
 /* ---------- Team points podium (realistic 3D blocks, theme colours per position) ---------- */
 .pod{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.5vw,22px);max-width:820px;margin:18px auto 34px;padding:0 6px;perspective:1000px}
 .pod::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-18px;height:28px;background:radial-gradient(ellipse at center,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 70%);z-index:0;pointer-events:none}
-.pod-col{--w:clamp(70px,21vw,172px);--d:calc(var(--w)*0.32);--c:#93008D;--h:230px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:var(--w)}
+.pod-col{--w:clamp(70px,21vw,172px);--d:calc(var(--w)*0.32);--c:#93008D;--h:230px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:var(--w);transform-style:preserve-3d}
 .pod-col.p2{--c:#005AC8;--h:190px}
 .pod-col.p3{--c:#FF9A00;--h:160px}
 .pod-col.p4{--c:#29D044;--h:130px}
-.pod-wrap{position:relative;width:var(--w);height:var(--h)}
+.pod-wrap{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d}
 /* 3D block: front, right side and top faces, turned slightly so the side and top show */
 .pod-box{position:absolute;left:0;top:0;width:var(--w);height:100%;transform-style:preserve-3d;transform:rotateX(-7deg) rotateY(-24deg)}
 .pod-box>div{position:absolute}
@@ -111,7 +111,7 @@ main:has(> .hero) > .hero ~ *{margin-left:20px!important;margin-right:20px!impor
 .pod-name{margin-top:auto;margin-bottom:16px;writing-mode:vertical-rl;transform:rotate(180deg);color:#FFFFFF;font-weight:800;font-size:clamp(12px,2.6vw,18px);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .pod-num{margin-top:8px;font-weight:900;font-size:clamp(18px,4vw,28px);color:#333333}
 /* animation: each block rises from the bottom edge up; points count up from 0 */
-.pod-anim .pod-wrap{animation:podUp 1.4s ease-out both}
+.pod-anim .pod-wrap{animation:podUp 1.4s ease-out backwards}
 @keyframes podUp{from{clip-path:inset(100% -60px 0 -30px)}to{clip-path:inset(0 -60px 0 -30px)}}
 @media (max-width:420px){.pod{gap:6px}}
 
@@ -337,3 +337,8 @@ h2::after,h2.rv:not(.in)::after,body.adm h2::after{display:none}
 /* buttons: rounded-rectangle shape (no slant), same as the reference */
 .btn,.btn.s,.btn.d,body.adm .btn,.sch-tab{clip-path:none;border-radius:14px}
 .hero .btn.hv-btn{border-radius:999px}
+
+/* touch-rotatable podium: 1 finger rotates, 2 fingers move, double-tap resets */
+.pod-stage{position:relative;perspective:1100px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;max-width:820px;margin:18px auto 30px;padding:10px 0 4px}
+.pod-stage:active{cursor:grabbing}
+.pod-stage .pod{margin:0;perspective:none;transform-style:preserve-3d;transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .08s linear}
