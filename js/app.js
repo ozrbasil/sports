@@ -37,6 +37,60 @@ function navDots(e){e.stopPropagation();NAVO=!NAVO;syncNavm()}
 function navClose(){NAVO=false;syncNavm()}
 function syncNavm(){injectNavCss();let p=document.getElementById("navm");if(!p){p=document.createElement("div");p.id="navm";document.body.appendChild(p)}const cur=(location.hash.slice(1)||"home").split("?")[0];p.innerHTML=[["result","Results"],["gallery","Gallery"],["schedule","Schedule"]].map(([h,t])=>`<a href="#${h}" class="${cur===h?"on":""}" onclick="navClose()">${t}</a>`).join("");const nav=document.getElementById("nav");if(nav){const r=nav.getBoundingClientRect();p.style.top=(r.bottom+6)+"px"}p.classList.toggle("open",NAVO);const b=document.querySelector(".nav-dots");if(b)b.setAttribute("aria-expanded",String(NAVO))}
 document.addEventListener("click",e=>{if(NAVO&&!e.target.closest("#navm,.nav-dots"))navClose()});
+// ----- podium touch control: 1 finger rotates, 2 fingers move, double-tap resets -----
+const POD={rx:0,ry:0,tx:0,ty:0};
+const podPtrs=new Map();
+let podCent=null, podTapAt=0;
+const podClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function podStageOf(e){return e.target&&e.target.closest?e.target.closest(".pod-stage"):null}
+function podPaint(el){
+  el.style.setProperty("--rx",POD.rx+"deg");
+  el.style.setProperty("--ry",POD.ry+"deg");
+  el.style.setProperty("--tx",POD.tx+"px");
+  el.style.setProperty("--ty",POD.ty+"px");
+}
+function podCentroid(){
+  let x=0,y=0;podPtrs.forEach(p=>{x+=p.x;y+=p.y});
+  const n=podPtrs.size||1;return {x:x/n,y:y/n};
+}
+document.addEventListener("pointerdown",e=>{
+  const st=podStageOf(e);if(!st)return;
+  try{st.setPointerCapture(e.pointerId)}catch(err){}
+  podPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  podCent=podCentroid();
+  if(podPtrs.size===1){
+    const now=Date.now();
+    if(now-podTapAt<320){POD.rx=0;POD.ry=0;POD.tx=0;POD.ty=0;podPaint(st)}
+    podTapAt=now;
+  }
+});
+document.addEventListener("pointermove",e=>{
+  const st=podStageOf(e);
+  if(!st||!podPtrs.has(e.pointerId))return;
+  const prev=podPtrs.get(e.pointerId);
+  podPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(podPtrs.size===1){
+    // one finger: turn the podium left/right and tilt it up/down
+    POD.ry=podClamp(POD.ry+(e.clientX-prev.x)*0.45,-180,180);
+    POD.rx=podClamp(POD.rx-(e.clientY-prev.y)*0.35,-60,60);
+  }else{
+    // two fingers: move the podium
+    const c=podCentroid();
+    if(podCent){
+      POD.tx=podClamp(POD.tx+(c.x-podCent.x),-220,220);
+      POD.ty=podClamp(POD.ty+(c.y-podCent.y),-120,120);
+    }
+    podCent=c;
+  }
+  podPaint(st);
+});
+function podEnd(e){
+  if(!podPtrs.has(e.pointerId))return;
+  podPtrs.delete(e.pointerId);
+  podCent=podPtrs.size?podCentroid():null;
+}
+document.addEventListener("pointerup",podEnd);
+document.addEventListener("pointercancel",podEnd);
 let podSig="";
 function podCount(){
   document.querySelectorAll(".pod.pod-anim .pod-val").forEach(el=>{
@@ -57,7 +111,7 @@ function houseList(){
   // podium order: 2nd, 1st, 3rd, 4th (rank index 1,0,2,3)
   const cols=[1,0,2,3].filter(i=>top[i]).map(i=>`<div class="pod-col p${i+1}"><div class="pod-wrap"><div class="pod-box"><div class="f-top"></div><div class="f-right"></div><div class="f-front"><div class="pod-pts"><span class="pod-val" data-v="${top[i].p}">${anim?0:top[i].p}</span><span class="pod-unit">Points</span></div><div class="pod-name">${esc(top[i].n)}</div></div></div></div><div class="pod-num">${String(i+1).padStart(2,"0")}</div></div>`).join("");
   const list=rest.map((h,j)=>`<div class="card"><div class="house"><div class="r">${j+5}</div><div class="n">${esc(h.n)}</div><div class="p">${h.p} PTS</div></div><div class="bar"><i style="width:${h.p/m*100}%"></i></div></div>`).join("");
-  return `<div class="pod${anim?" pod-anim":""}">${cols}</div>${list}`;
+  return `<div class="pod-stage" style="--rx:${POD.rx}deg;--ry:${POD.ry}deg;--tx:${POD.tx}px;--ty:${POD.ty}px"><div class="pod${anim?" pod-anim":""}">${cols}</div></div>${list}`;
 }
 function tick(){const e=$("#cd");if(!e)return clearInterval(tmr);let d=Math.max(0,new Date(S.date)-Date.now())/1000|0;const v=[d/86400|0,d%86400/3600|0,d%3600/60|0,d%60];e.innerHTML=["Days","Hours","Mins","Secs"].map((l,i)=>`<div><b>${String(v[i]).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}
 /* ===== Countdown (home page, between "VIEW RESULTS" and "Who's Leading?") ===== */
