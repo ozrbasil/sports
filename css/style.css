@@ -324,3 +324,9 @@ footer::before{content:"";display:block;height:6px;margin:-30px -30px 22px;backg
 body.adm .card,body.adm .rc,body.adm .on-card{box-shadow:none;border:1px solid #333}
 body.adm .card::before,body.adm .rc::before,body.adm .on-card::before{opacity:.8}
 body.adm .btn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);background:var(--am);color:#000}
+
+/* "Find a Result" card: purple-to-blue background, green GET RESULT button */
+.card:has(#fp){background:linear-gradient(100deg,#93008D,#005AC8);box-shadow:0 8px 22px rgba(51,51,51,.18)}
+.card:has(#fp)::before{opacity:0}
+.card:has(#fp) .btn{background:#29D044;color:#FFFFFF;box-shadow:none}
+.card:has(#fp) .btn:hover{background:#FF9A00;color:#333333}
